@@ -1,0 +1,447 @@
+{
+  "metadata": {
+    "ontology_name": "ISMO (Indonesian Stock Market Ontology)",
+    "total_special_notations": 18,
+    "total_key_issuers": 7,
+    "total_flagged_stocks": 10,
+    "ojk_des_loaded": true
+  },
+  "special_notations_catalog": [
+    {
+      "code": "B",
+      "meaning": "Adanya permohonan Pernyataan Pailit, permohonan pembatalan perdamaian, atau dalam kondisi pailit"
+    },
+    {
+      "code": "M",
+      "meaning": "Adanya permohonan Penundaan Kewajiban Pembayaran Utang (PKPU)"
+    },
+    {
+      "code": "E",
+      "meaning": "Laporan keuangan terakhir menunjukkan ekuitas negatif"
+    },
+    {
+      "code": "D",
+      "meaning": "Adanya Opini \"Tidak Menyatakan Pendapat (Disclaimer)\" dari Akuntan Publik"
+    },
+    {
+      "code": "L",
+      "meaning": "Perusahaan Tercatat belum menyampaikan laporan keuangan"
+    },
+    {
+      "code": "A",
+      "meaning": "Adanya Opini Tidak Wajar (Adverse) dari Akuntan Publik"
+    },
+    {
+      "code": "S",
+      "meaning": "Laporan keuangan terakhir menunjukkan tidak ada pendapatan usaha"
+    },
+    {
+      "code": "C",
+      "meaning": "Kejadian perkara hukum terhadap Perusahaan Tercatat, Anak Perusahaan Tercatat dan/atau anggota Direksi dan anggota Dewan Komisaris Perusahaan Tercatat yang berdampak Material"
+    },
+    {
+      "code": "Q",
+      "meaning": "Pembatasan kegiatan usaha Perusahaan Tercatat dan/atau anak Perusahaan Tercatat oleh regulator"
+    },
+    {
+      "code": "Y",
+      "meaning": "Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+    },
+    {
+      "code": "F",
+      "meaning": "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran ringan"
+    },
+    {
+      "code": "G",
+      "meaning": "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran sedang"
+    },
+    {
+      "code": "V",
+      "meaning": "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran berat"
+    },
+    {
+      "code": "N",
+      "meaning": "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tidak tercatat di Papan Ekonomi Baru"
+    },
+    {
+      "code": "K",
+      "meaning": "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru"
+    },
+    {
+      "code": "I",
+      "meaning": "Perusahaan Tercatat yang tidak menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru"
+    },
+    {
+      "code": "X",
+      "meaning": "Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+    },
+    {
+      "code": "P",
+      "meaning": "Tidak memenuhi ketentuan Saham Free Float untuk tetap tercatat di Bursa"
+    }
+  ],
+  "sharia_screening_rules_ojk": {
+    "regulation_reference": "POJK No. 8 Tahun 2025",
+    "des_periodic_schedule": "Mei dan November setiap tahun",
+    "max_interest_debt_to_total_assets": 0.45,
+    "future_debt_ratio_target_10y": 0.33,
+    "max_non_halal_revenue_ratio": 0.05,
+    "prohibited_activities": [
+      "Perjudian dan kegiatan lain yang tergolong judi;",
+      "Jasa keuangan berbasis bunga (ribawi);",
+      "Jual beli risiko yang mengandung unsur ketidakpastian (gharar) dan/atau judi (maisir);",
+      "Barang atau jasa yang haram zatnya (haram li-dzatihi);",
+      "Barang atau jasa yang haram bukan karena zatnya (haram li-ghairihi) yang ditetapkan oleh Dewan Syariah Nasional – Majelis Ulama Indonesia;",
+      "Barang atau jasa yang merusak moral dan/atau bersifat mudarat; dan/atau",
+      "Barang atau jasa lainnya yang bertentangan dengan Prinsip Syariah di Pasar Modal berdasarkan ketetapan Dewan Syariah Nasional – Majelis Ulama Indonesia.",
+      "Melakukan kegiatan lain yang bertentangan dengan Prinsip Syariah di Pasar Modal berdasarkan ketetapan Dewan Syariah Nasional – Majelis Ulama Indonesia."
+    ]
+  },
+  "key_issuers": [
+    {
+      "ticker": "BBRI",
+      "issuer_name": "PT Bank Rakyat Indonesia (Persero) Tbk",
+      "listing_board": "Utama",
+      "sector_idx_ic": "Keuangan",
+      "subsector": "Bank",
+      "industry": "Bank",
+      "main_business_activity": "Jasa Perbankan",
+      "listing_date": "2003-11-10",
+      "in_ojk_des": false,
+      "dividends": [
+        {
+          "fiscal_year": "2025",
+          "type_code": "dt",
+          "dividend_per_share_idr": 0.0,
+          "total_cash_dividend_idr": 31470159890136.0,
+          "cum_date": "2026-04-20",
+          "ex_date": "2026-04-21",
+          "recording_date": "2026-04-22",
+          "payment_date": "2026-05-08"
+        }
+      ]
+    },
+    {
+      "ticker": "BBCA",
+      "issuer_name": "PT Bank Central Asia Tbk.",
+      "listing_board": "Utama",
+      "sector_idx_ic": "Keuangan",
+      "subsector": "Bank",
+      "industry": "Bank",
+      "main_business_activity": "Jasa Perbankan",
+      "listing_date": "2000-05-31",
+      "in_ojk_des": false,
+      "dividends": [
+        {
+          "fiscal_year": "2026",
+          "type_code": "dti",
+          "dividend_per_share_idr": 35.0,
+          "total_cash_dividend_idr": 0.0,
+          "cum_date": "2026-11-27",
+          "ex_date": "2026-11-30",
+          "recording_date": "2026-12-01",
+          "payment_date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "ticker": "BMRI",
+      "issuer_name": "PT Bank Mandiri (Persero) Tbk",
+      "listing_board": "Utama",
+      "sector_idx_ic": "Keuangan",
+      "subsector": "Bank",
+      "industry": "Bank",
+      "main_business_activity": "Jasa Keuangan - Perbankan",
+      "listing_date": "2003-07-14",
+      "in_ojk_des": false,
+      "dividends": [
+        {
+          "fiscal_year": "2026",
+          "type_code": "dti",
+          "dividend_per_share_idr": 66.0,
+          "total_cash_dividend_idr": 6159999999912.0,
+          "cum_date": "2026-09-15",
+          "ex_date": "2026-09-16",
+          "recording_date": "2026-09-17",
+          "payment_date": "2026-10-02"
+        }
+      ]
+    },
+    {
+      "ticker": "BRIS",
+      "issuer_name": "PT Bank Syariah Indonesia (Persero) Tbk",
+      "listing_board": "Utama",
+      "sector_idx_ic": "Keuangan",
+      "subsector": "Bank",
+      "industry": "Bank",
+      "main_business_activity": "Perbankan Syariah",
+      "listing_date": "2016-11-17",
+      "in_ojk_des": true,
+      "dividends": [
+        {
+          "fiscal_year": "2025",
+          "type_code": "dt",
+          "dividend_per_share_idr": 0.0,
+          "total_cash_dividend_idr": 1513504605988.0,
+          "cum_date": "2026-05-13",
+          "ex_date": "2026-05-18",
+          "recording_date": "2026-05-19",
+          "payment_date": "2026-06-05"
+        }
+      ]
+    },
+    {
+      "ticker": "TLKM",
+      "issuer_name": "PT Telkom Indonesia (Persero) Tbk",
+      "listing_board": "Utama",
+      "sector_idx_ic": "Infrastruktur",
+      "subsector": "Telekomunikasi",
+      "industry": "Jasa Telekomunikasi",
+      "main_business_activity": "Penyelenggara Jaringan dan Jasa Telekom",
+      "listing_date": "2015-06-24",
+      "in_ojk_des": true,
+      "dividends": [
+        {
+          "fiscal_year": "2025",
+          "type_code": "dt",
+          "dividend_per_share_idr": 0.0,
+          "total_cash_dividend_idr": 21999902180685.0,
+          "cum_date": "2026-06-17",
+          "ex_date": "2026-06-18",
+          "recording_date": "2026-06-19",
+          "payment_date": "2026-07-10"
+        }
+      ]
+    },
+    {
+      "ticker": "ASII",
+      "issuer_name": "Astra International Tbk",
+      "listing_board": "Utama",
+      "sector_idx_ic": "Perindustrian",
+      "subsector": "Perusahaan Holding Multi Sektor",
+      "industry": "Perusahaan Holding Multi-sektor",
+      "main_business_activity": "Perdagangan Otomotif",
+      "listing_date": "1990-04-04",
+      "in_ojk_des": true,
+      "dividends": [
+        {
+          "fiscal_year": "2026",
+          "type_code": "dti",
+          "dividend_per_share_idr": 98.0,
+          "total_cash_dividend_idr": 3895746738520.0,
+          "cum_date": "2026-10-12",
+          "ex_date": "2026-10-13",
+          "recording_date": "2026-10-14",
+          "payment_date": "2026-10-30"
+        }
+      ]
+    },
+    {
+      "ticker": "ICBP",
+      "issuer_name": "Indofood CBP Sukses Makmur Tbk",
+      "listing_board": "Utama",
+      "sector_idx_ic": "Barang Konsumen Primer",
+      "subsector": "Makanan & Minuman",
+      "industry": "Makanan Olahan",
+      "main_business_activity": "Industri produk makanan bermerek",
+      "listing_date": "2010-10-07",
+      "in_ojk_des": true,
+      "dividends": [
+        {
+          "fiscal_year": "2025",
+          "type_code": "dt",
+          "dividend_per_share_idr": 0.0,
+          "total_cash_dividend_idr": 3090405620000.0,
+          "cum_date": "2026-07-06",
+          "ex_date": "2026-07-07",
+          "recording_date": "2026-07-08",
+          "payment_date": "2026-07-28"
+        }
+      ]
+    }
+  ],
+  "flagged_stocks_sample": [
+    {
+      "ticker": "LAPD",
+      "display_code": "LAPD.EX",
+      "issuer_name": "PT JSI Sinergi Internasional Tbk",
+      "notations": [
+        "E",
+        "X"
+      ],
+      "detail_reason": "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2026 Kuartal III\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus",
+      "in_watchlist_board": true,
+      "in_ojk_des": false
+    },
+    {
+      "ticker": "SCNP",
+      "display_code": "SCNP.F",
+      "issuer_name": "PT Selaras Citra Nusantara Perkasa Tbk",
+      "notations": [
+        "F"
+      ],
+      "detail_reason": "F : Sanksi Administratif dan/atau Perintah Tertulis dari OJK yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori Pelanggaran Ringan",
+      "in_watchlist_board": false,
+      "in_ojk_des": true
+    },
+    {
+      "ticker": "JMAS",
+      "display_code": "JMAS.LY",
+      "issuer_name": "PT Asuransi Jiwa Syariah Jasa Mitra Abadi Tbk",
+      "notations": [
+        "L",
+        "Y"
+      ],
+      "detail_reason": "L : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2026 Kuartal I\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir",
+      "in_watchlist_board": false,
+      "in_ojk_des": true
+    },
+    {
+      "ticker": "SMGR",
+      "display_code": "SMGR.F",
+      "issuer_name": "Semen Indonesia (Persero) Tbk",
+      "notations": [
+        "F"
+      ],
+      "detail_reason": "F : Sanksi Administratif dan/atau Perintah Tertulis dari OJK yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori Pelanggaran Ringan",
+      "in_watchlist_board": false,
+      "in_ojk_des": true
+    },
+    {
+      "ticker": "MTPS",
+      "display_code": "MTPS.SX",
+      "issuer_name": "PT Meta Epsi Tbk.",
+      "notations": [
+        "S",
+        "X"
+      ],
+      "detail_reason": "S : Laporan keuangan terakhir menunjukkan tidak ada pendapatan usaha berdasarkan laporan keuangan 2026 Kuartal III\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus",
+      "in_watchlist_board": true,
+      "in_ojk_des": false
+    },
+    {
+      "ticker": "ARTI",
+      "display_code": "ARTI.EYX",
+      "issuer_name": "Ratu Prabu Energi Tbk",
+      "notations": [
+        "E",
+        "Y",
+        "X"
+      ],
+      "detail_reason": "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2026 Kuartal III\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus",
+      "in_watchlist_board": true,
+      "in_ojk_des": false
+    },
+    {
+      "ticker": "DIGI",
+      "display_code": "DIGI.EX",
+      "issuer_name": "PT Arkadia Digital Media Tbk",
+      "notations": [
+        "E",
+        "X"
+      ],
+      "detail_reason": "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2026 Kuartal III\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus",
+      "in_watchlist_board": true,
+      "in_ojk_des": false
+    },
+    {
+      "ticker": "KRAS",
+      "display_code": "KRAS.L",
+      "issuer_name": "Krakatau Steel (Persero) Tbk",
+      "notations": [
+        "L"
+      ],
+      "detail_reason": "L : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2026 Kuartal II",
+      "in_watchlist_board": false,
+      "in_ojk_des": false
+    },
+    {
+      "ticker": "JSKY",
+      "display_code": "JSKY.ELYX",
+      "issuer_name": "PT Sky Energy Indonesia Tbk.",
+      "notations": [
+        "E",
+        "L",
+        "Y",
+        "X"
+      ],
+      "detail_reason": "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2022 Tahunan\nL : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2022 Tahunan\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus",
+      "in_watchlist_board": true,
+      "in_ojk_des": false
+    },
+    {
+      "ticker": "NUSA",
+      "display_code": "NUSA.LY",
+      "issuer_name": "PT Sinergi Megah Internusa Tbk",
+      "notations": [
+        "L",
+        "Y"
+      ],
+      "detail_reason": "L : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2019 Kuartal III\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir",
+      "in_watchlist_board": false,
+      "in_ojk_des": false
+    }
+  ],
+  "listing_board_samples": [
+    {
+      "ticker": "AALI",
+      "issuer_name": "Astra Agro Lestari Tbk.",
+      "listing_date_raw": "09 Des 1997",
+      "listing_board": "UTAMA"
+    },
+    {
+      "ticker": "ABBA",
+      "issuer_name": "Mahaka Media Tbk.",
+      "listing_date_raw": "03 Apr 2002",
+      "listing_board": "PEMANTAUAN KHUSUS"
+    },
+    {
+      "ticker": "ABDA",
+      "issuer_name": "Asuransi Bina Dana Arta Tbk.",
+      "listing_date_raw": "06 Jul 1989",
+      "listing_board": "PENGEMBANGAN"
+    },
+    {
+      "ticker": "ABMM",
+      "issuer_name": "ABM Investama Tbk.",
+      "listing_date_raw": "06 Des 2011",
+      "listing_board": "UTAMA"
+    },
+    {
+      "ticker": "ACES",
+      "issuer_name": "Aspirasi Hidup Indonesia Tbk.",
+      "listing_date_raw": "06 Nov 2007",
+      "listing_board": "UTAMA"
+    },
+    {
+      "ticker": "ACST",
+      "issuer_name": "Acset Indonusa Tbk.",
+      "listing_date_raw": "24 Jun 2013",
+      "listing_board": "PEMANTAUAN KHUSUS"
+    },
+    {
+      "ticker": "ADES",
+      "issuer_name": "Akasha Wira International Tbk.",
+      "listing_date_raw": "01 Jan 1970",
+      "listing_board": "UTAMA"
+    },
+    {
+      "ticker": "IMPC",
+      "issuer_name": "Impack Pratama Industri Tbk.",
+      "listing_date_raw": "17 Des 2014",
+      "listing_board": "UTAMA"
+    },
+    {
+      "ticker": "INAF",
+      "issuer_name": "Indofarma Tbk.",
+      "listing_date_raw": "17 Apr 2001",
+      "listing_board": "PEMANTAUAN KHUSUS"
+    },
+    {
+      "ticker": "INAI",
+      "issuer_name": "Indal Aluminium Industry Tbk.",
+      "listing_date_raw": "05 Des 1994",
+      "listing_board": "PENGEMBANGAN"
+    }
+  ]
+}

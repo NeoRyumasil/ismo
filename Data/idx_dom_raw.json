@@ -1,0 +1,221 @@
+{
+  "notasi_khusus": {
+    "url": "https://www.idx.co.id/id/perusahaan-tercatat/notasi-khusus/",
+    "title": "Notasi Khusus",
+    "table_rows_sample": [
+      [
+        "B",
+        "Adanya permohonan Pernyataan Pailit, permohonan pembatalan perdamaian, atau dalam kondisi pailit"
+      ],
+      [
+        "M",
+        "Adanya permohonan Penundaan Kewajiban Pembayaran Utang (PKPU)"
+      ],
+      [
+        "E",
+        "Laporan keuangan terakhir menunjukkan ekuitas negatif"
+      ],
+      [
+        "D",
+        "Adanya Opini \"Tidak Menyatakan Pendapat (Disclaimer)\" dari Akuntan Publik"
+      ],
+      [
+        "L",
+        "Perusahaan Tercatat belum menyampaikan laporan keuangan"
+      ],
+      [
+        "A",
+        "Adanya Opini Tidak Wajar (Adverse) dari Akuntan Publik"
+      ],
+      [
+        "S",
+        "Laporan keuangan terakhir menunjukkan tidak ada pendapatan usaha"
+      ],
+      [
+        "C",
+        "Kejadian perkara hukum terhadap Perusahaan Tercatat, Anak Perusahaan Tercatat dan/atau anggota Direksi dan anggota Dewan Komisaris Perusahaan Tercatat yang berdampak Material"
+      ],
+      [
+        "Q",
+        "Pembatasan kegiatan usaha Perusahaan Tercatat dan/atau anak Perusahaan Tercatat oleh regulator"
+      ],
+      [
+        "Y",
+        "Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+      ],
+      [
+        "F",
+        "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran ringan"
+      ],
+      [
+        "G",
+        "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran sedang"
+      ],
+      [
+        "V",
+        "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran berat"
+      ],
+      [
+        "N",
+        "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tidak tercatat di Papan Ekonomi Baru"
+      ],
+      [
+        "K",
+        "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru"
+      ],
+      [
+        "I",
+        "Perusahaan Tercatat yang tidak menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru"
+      ],
+      [
+        "X",
+        "Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "P",
+        "Tidak memenuhi ketentuan Saham Free Float untuk tetap tercatat di Bursa"
+      ],
+      [
+        "LAPD.EX",
+        "PT JSI Sinergi Internasional Tbk",
+        "E,X",
+        "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2026 Kuartal III\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "SCNP.F",
+        "PT Selaras Citra Nusantara Perkasa Tbk",
+        "F",
+        "F : Sanksi Administratif dan/atau Perintah Tertulis dari OJK yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori Pelanggaran Ringan"
+      ],
+      [
+        "JMAS.LY",
+        "PT Asuransi Jiwa Syariah Jasa Mitra Abadi Tbk",
+        "L,Y",
+        "L : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2026 Kuartal I\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+      ],
+      [
+        "SMGR.F",
+        "Semen Indonesia (Persero) Tbk",
+        "F",
+        "F : Sanksi Administratif dan/atau Perintah Tertulis dari OJK yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori Pelanggaran Ringan"
+      ],
+      [
+        "MTPS.SX",
+        "PT Meta Epsi Tbk.",
+        "S,X",
+        "S : Laporan keuangan terakhir menunjukkan tidak ada pendapatan usaha berdasarkan laporan keuangan 2026 Kuartal III\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "ARTI.EYX",
+        "Ratu Prabu Energi Tbk",
+        "E,Y,X",
+        "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2026 Kuartal III\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "DIGI.EX",
+        "PT Arkadia Digital Media Tbk",
+        "E,X",
+        "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2026 Kuartal III\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "KRAS.L",
+        "Krakatau Steel (Persero) Tbk",
+        "L",
+        "L : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2026 Kuartal II"
+      ],
+      [
+        "JSKY.ELYX",
+        "PT Sky Energy Indonesia Tbk.",
+        "E,L,Y,X",
+        "E : Laporan keuangan terakhir menunjukkan ekuitas negatif berdasarkan laporan keuangan 2022 Tahunan\nL : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2022 Tahunan\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir\nX : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "NUSA.LY",
+        "PT Sinergi Megah Internusa Tbk",
+        "L,Y",
+        "L : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2019 Kuartal III\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+      ]
+    ]
+  },
+  "daftar_saham": {
+    "url": "https://www.idx.co.id/id/data-pasar/data-saham/daftar-saham/",
+    "title": "Daftar Saham",
+    "table_rows_sample": [
+      [
+        "AALI",
+        "Astra Agro Lestari Tbk.",
+        "09 Des 1997",
+        "1.924.688.333",
+        "UTAMA"
+      ],
+      [
+        "ABBA",
+        "Mahaka Media Tbk.",
+        "03 Apr 2002",
+        "3.935.892.857",
+        "PEMANTAUAN KHUSUS"
+      ],
+      [
+        "ABDA",
+        "Asuransi Bina Dana Arta Tbk.",
+        "06 Jul 1989",
+        "620.806.680",
+        "PENGEMBANGAN"
+      ],
+      [
+        "ABMM",
+        "ABM Investama Tbk.",
+        "06 Des 2011",
+        "2.753.165.000",
+        "UTAMA"
+      ],
+      [
+        "ACES",
+        "Aspirasi Hidup Indonesia Tbk.",
+        "06 Nov 2007",
+        "17.120.389.700",
+        "UTAMA"
+      ],
+      [
+        "ACST",
+        "Acset Indonusa Tbk.",
+        "24 Jun 2013",
+        "17.675.160.000",
+        "PEMANTAUAN KHUSUS"
+      ],
+      [
+        "ADES",
+        "Akasha Wira International Tbk.",
+        "01 Jan 1970",
+        "589.896.800",
+        "UTAMA"
+      ],
+      [
+        "IMPC",
+        "Impack Pratama Industri Tbk.",
+        "17 Des 2014",
+        "54.907.000.000",
+        "UTAMA"
+      ],
+      [
+        "INAF",
+        "Indofarma Tbk.",
+        "17 Apr 2001",
+        "3.099.267.500",
+        "PEMANTAUAN KHUSUS"
+      ],
+      [
+        "INAI",
+        "Indal Aluminium Industry Tbk.",
+        "05 Des 1994",
+        "633.600.000",
+        "PENGEMBANGAN"
+      ]
+    ]
+  },
+  "glosarium": {
+    "url": "https://www.idx.co.id/id/berita/glosarium/",
+    "title": "404",
+    "table_rows_sample": []
+  }
+}
