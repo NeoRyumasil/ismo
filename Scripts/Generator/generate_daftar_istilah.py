@@ -61,8 +61,9 @@ def categorize_notation(code):
 
 def build_book_style_terms(clean, ojk):
     """
-    Menghimpun daftar istilah domain mentah bergaya buku (campuran kelas,
-    konsep ber-garis bawah, dan contoh entitas nyata dari hasil parser).
+    Menghimpun daftar istilah domain mentah bergaya buku (2 kolom bullet)
+    yang sudah disinkronkan dengan Bab 1 (Scope & CQs), Bab 4 (Class),
+    dan Bab 5 (Object & Data Properties).
     """
     issuers = clean.get("key_issuers", [])
     notations = clean.get("special_notations_catalog", [])
@@ -73,15 +74,24 @@ def build_book_style_terms(clean, ojk):
     key_tickers = [i["ticker"] for i in issuers]
     cat1_extra = [e["ticker"] for e in cat1_issuers if e["ticker"] not in key_tickers][:3]
     flagged_codes = [f["display_code"] for f in flagged[:5]]
-    highlight_notations = [f"Notasi {n['code']}" for n in notations if n["code"] in ("X", "E", "L", "Y", "F", "P", "B", "M")]
+    highlight_notations = [
+        f"Notasi {n['code']}"
+        for n in notations
+        if n["code"] in ("B", "M", "E", "L", "Y", "F", "X", "P")
+    ]
 
     raw_terms = [
-        # Entitas & Regulator
+        # Entitas, Regulator & Indeks
         "Bursa Efek Indonesia",
         "Otoritas Jasa Keuangan",
         "Emiten",
         "Saham_tercatat",
         "Indeks_saham",
+        "IHSG",
+        "LQ45",
+        "ISSI",
+        "JII",
+        "JII70",
         "Sektor_IDX_IC",
         *sectors,
         # Papan Pencatatan & Mekanisme Perdagangan
@@ -97,17 +107,21 @@ def build_book_style_terms(clean, ojk):
         # Notasi Khusus
         "Notasi_khusus",
         *highlight_notations,
-        # Aksi Korporasi & Dividen
+        # Aksi Korporasi & Dividen (Capital Gain dihapus agar sinkron dengan Bab 4-5)
         "Aksi_korporasi",
         "Dividen_tunai",
+        "Dividen_interim",
+        "Stock Split",
+        "Rights Issue",
         "Cum Date",
         "Ex Date",
         "Recording Date",
         "Payment Date",
-        "Capital Gain",
         "Penyesuaian_harga_ex_dividend",
         # Kepatuhan Syariah & OJK DES
         "Daftar_Efek_Syariah",
+        "DES Periodik",
+        "DES Insidentil",
         "Saham_syariah",
         "Saham_non_syariah",
         "Emiten_syariah_Kategori_I",
@@ -118,6 +132,7 @@ def build_book_style_terms(clean, ojk):
         "Kegiatan_usaha_ribawi",
         "Perjudian_maisir",
         "Ketidakpastian_gharar",
+        "Barang_jasa_haram",
         "POJK_No_8_Tahun_2025",
         # Contoh Entitas Nyata dari Hasil Scraping & Parsing
         *key_tickers,
@@ -125,7 +140,6 @@ def build_book_style_terms(clean, ojk):
         *flagged_codes,
     ]
 
-    # Hapus duplikat sambil menjaga urutan
     return list(dict.fromkeys(raw_terms))
 
 
@@ -143,16 +157,26 @@ def prepare_all_datasets(clean, ojk):
     # 1. Daftar Istilah Bergaya Buku (2 kolom bullet)
     book_terms = build_book_style_terms(clean, ojk)
 
-    # 2. Profil Emiten Kunci + Jadwal Dividen
-    t_emiten_hdr = ["Ticker", "Nama Emiten", "Papan", "Sektor IDX-IC", "Status DES OJK", "Usaha Utama", "Cum Date", "Ex Date", "Payment Date", "Nilai Dividen"]
+    # 2. Profil Emiten Kunci + Jadwal Dividen (termasuk Recording Date)
+    t_emiten_hdr = [
+        "Ticker", "Nama Emiten", "Papan", "Sektor IDX-IC", "Status DES OJK",
+        "Usaha Utama", "Cum Date", "Ex Date", "Recording Date", "Payment Date", "Nilai Dividen"
+    ]
     t_emiten_rows = []
     for item in issuers:
         div = item["dividends"][0] if item.get("dividends") else {}
         t_emiten_rows.append([
-            item["ticker"], item["issuer_name"], item["listing_board"], item["sector_idx_ic"],
+            item["ticker"],
+            item["issuer_name"],
+            item["listing_board"],
+            item["sector_idx_ic"],
             "Syariah (DES)" if item.get("in_ojk_des") else "Non-Syariah",
             item.get("main_business_activity", "-"),
-            div.get("cum_date", "-"), div.get("ex_date", "-"), div.get("payment_date", "-"), fmt_div(div),
+            div.get("cum_date") or "-",
+            div.get("ex_date") or "-",
+            div.get("recording_date") or "-",
+            div.get("payment_date") or "-",
+            fmt_div(div),
         ])
 
     # 3. Katalog 18 Notasi Khusus BEI
@@ -188,7 +212,7 @@ def prepare_all_datasets(clean, ojk):
         div = item["dividends"][0] if item.get("dividends") else {}
         t_gabungan_rows.append([
             t, t, item["issuer_name"], "Emiten Kunci", item["listing_board"], "-", "Tidak",
-            "Syariah (DES)" if item.get("in_ojk_des") else "Non-Syariah", div.get("ex_date", "-"), fmt_div(div)
+            "Syariah (DES)" if item.get("in_ojk_des") else "Non-Syariah", div.get("ex_date") or "-", fmt_div(div)
         ])
     for f in flagged:
         t = f["ticker"]
@@ -235,7 +259,7 @@ def prepare_all_datasets(clean, ojk):
     ]
 
     supporting_tables = {
-        "Emiten_Kunci": (t_emiten_hdr, t_emiten_rows, [10, 34, 12, 22, 16, 28, 13, 13, 14, 18], [1, 3, 5, 7, 8, 9]),
+        "Emiten_Kunci": (t_emiten_hdr, t_emiten_rows, [10, 34, 12, 22, 16, 28, 13, 13, 14, 14, 18], [1, 3, 5, 7, 8, 9, 10]),
         "Notasi_Khusus": (t_notasi_hdr, t_notasi_rows, [10, 32, 82], [1]),
         "Emiten_Notasi": (t_flagged_hdr, t_flagged_rows, [14, 10, 34, 12, 20, 15, 65], [1, 2, 4, 5, 6]),
         "Sampel_Papan": (t_papan_hdr, t_papan_rows, [10, 36, 18, 24, 15], [1, 3, 4, 5]),
@@ -251,14 +275,12 @@ def write_book_style_excel_sheet(wb, book_terms):
     ws = wb.create_sheet("Daftar_Istilah")
     black_thin = Side(style="thin", color="000000")
 
-    # Judul di atas tabel (Row 1)
     ws.merge_cells("A1:B1")
     ws["A1"] = BOOK_TABLE_TITLE
     ws["A1"].font = Font(name="Calibri", size=11, bold=False, color="000000")
     ws["A1"].alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     ws.row_dimensions[1].height = 28
 
-    # Header 2 kolom: Daftar istilah | Daftar istilah (Row 2)
     ws["A2"] = "Daftar istilah"
     ws["B2"] = "Daftar istilah"
     for col_letter in ("A", "B"):
@@ -268,7 +290,6 @@ def write_book_style_excel_sheet(wb, book_terms):
         c.border = Border(left=black_thin, right=black_thin, top=black_thin, bottom=black_thin)
     ws.row_dimensions[2].height = 24
 
-    # Bagi istilah menjadi 2 kolom seimbang
     mid = math.ceil(len(book_terms) / 2)
     left_terms = book_terms[:mid]
     right_terms = book_terms[mid:]
@@ -312,7 +333,6 @@ def export_excel(book_terms, datasets, clean, ojk):
     f_body = Font(name="Calibri", size=10, color="0F172A")
     f_bold = Font(name="Calibri", size=10, bold=True, color="0F172A")
 
-    # Sheet 1: Ringkasan
     ws_sum = wb.active
     ws_sum.title = "Ringkasan"
     summary_headers = ["Metrik Dataset ISMO (Tahap 3)", "Jumlah", "Keterangan"]
@@ -347,10 +367,8 @@ def export_excel(book_terms, datasets, clean, ojk):
         ws_sum.column_dimensions[col_l].width = w
     ws_sum.freeze_panes = "A2"
 
-    # Sheet 2: Daftar_Istilah (Format Buku 2 Kolom)
     write_book_style_excel_sheet(wb, book_terms)
 
-    # Sheet 3..9: Semua Tabel Pendukung
     for sheet_name, (headers, rows, widths, center_cols) in datasets.items():
         ws = wb.create_sheet(sheet_name)
         ws.append(headers)
@@ -405,7 +423,6 @@ def set_docx_cell_margins(cell, top=100, bottom=100, left=140, right=140):
 
 
 def set_book_table_borders(table):
-    """Border hitam tipis tegas persis gaya tabel buku ajar."""
     tblPr = table._tbl.tblPr
     borders = parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
@@ -421,8 +438,6 @@ def set_book_table_borders(table):
 
 
 def add_book_style_term_table(doc, book_terms):
-    """Membuat Tabel 3.1 di Word persis seperti contoh buku (2 kolom bullet)."""
-    # Judul tabel rata tengah tepat di atas tabel
     p_cap = doc.add_paragraph()
     p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_cap.paragraph_format.space_before = Pt(8)
@@ -433,13 +448,11 @@ def add_book_style_term_table(doc, book_terms):
     r_cap.font.size = Pt(10.5)
     r_cap.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
-    # Tabel 2 baris x 2 kolom (Row 0 = Header, Row 1 = Daftar bullet)
     tbl = doc.add_table(rows=2, cols=2)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl.autofit = False
     set_book_table_borders(tbl)
 
-    # Row 0: Header "Daftar istilah" | "Daftar istilah"
     for col_idx in range(2):
         cell = tbl.rows[0].cells[col_idx]
         cell.width = Cm(8.5)
@@ -455,7 +468,6 @@ def add_book_style_term_table(doc, book_terms):
         run.bold = True
         run.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
-    # Row 1: Isi bullet dibagi 2 kolom seimbang
     mid = math.ceil(len(book_terms) / 2)
     columns_data = [book_terms[:mid], book_terms[mid:]]
 
@@ -502,10 +514,8 @@ def export_word(book_terms, datasets, ojk):
         f"dengan total {ojk.get('total_sharia_stocks', 0)} saham syariah terekstrak."
     )
 
-    # Tabel Utama 3.1 — Format Persis Seperti di Buku
     add_book_style_term_table(doc, book_terms)
 
-    # Tabel Pendukung Bukti Akuisisi Data (Tabel 3.2 - 3.6)
     section_titles = {
         "Emiten_Kunci": "Tabel 3.2 Profil Emiten Kunci, Jadwal Dividen, dan Status DES OJK",
         "Notasi_Khusus": "Tabel 3.3 Katalog 18 Notasi Khusus BEI",
@@ -548,7 +558,6 @@ def export_word(book_terms, datasets, ojk):
                 run.font.size = Pt(8.2)
         doc.add_paragraph("")
 
-    # Lampiran DES OJK
     des_headers, des_rows, _, _ = datasets["DES_OJK_656_Saham"]
     if INCLUDE_ALL_656_IN_WORD:
         doc.add_heading(f"Lampiran — Daftar Lengkap {len(des_rows)} Saham Syariah DES OJK", level=2)

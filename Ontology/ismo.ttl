@@ -1,0 +1,1492 @@
+@prefix : <http://www.semanticweb.org/alvin/ontologies/2026/11/untitled-ontology-3/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ismo: <http://www.semanticweb.org/ismo/ontologies/2026/ismo#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix fibo-be-le-cb: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix fibo-fbc-fi-fi: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+@prefix fibo-sec-eq-eq: <https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/> .
+@prefix fibo-cae-ce-act: <https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions/> .
+@prefix fibo-fbc-fct-mkt: <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/> .
+@prefix fibo-fbc-fct-rga: <https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/RegulatoryAgencies/> .
+@prefix fibo-fnd-arr-cls: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/> .
+@prefix fibo-fnd-arr-doc: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/> .
+@prefix fibo-ind-mkt-bas: <https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/> .
+@prefix fibo-sec-sec-lst: <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/> .
+@base <http://www.semanticweb.org/alvin/ontologies/2026/11/untitled-ontology-3/> .
+
+<http://www.semanticweb.org/ismo/ontologies/2026/ismo> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#belongsToSector
+ismo:belongsToSector rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdf:type owl:FunctionalProperty ;
+                     rdfs:domain ismo:ListedIssuer ;
+                     rdfs:range ismo:IDXICSector .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#conductsBusinessActivity
+ismo:conductsBusinessActivity rdf:type owl:ObjectProperty ;
+                              rdfs:subPropertyOf owl:topObjectProperty ;
+                              rdfs:domain ismo:ListedIssuer ;
+                              rdfs:range ismo:BusinessActivity .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#governedByAutoRejection
+ismo:governedByAutoRejection rdf:type owl:ObjectProperty ;
+                             rdfs:subPropertyOf owl:topObjectProperty ;
+                             rdfs:domain ismo:ListingBoard ;
+                             rdfs:range ismo:AutoRejectionRule .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#hasCorporateAction
+ismo:hasCorporateAction rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf owl:topObjectProperty ;
+                        rdfs:domain ismo:IDXListedShare ;
+                        rdfs:range ismo:CorporateAction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#hasSpecialNotation
+ismo:hasSpecialNotation rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf owl:topObjectProperty ;
+                        rdfs:domain ismo:IDXListedShare ;
+                        rdfs:range ismo:SpecialNotation .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#includedInIndex
+ismo:includedInIndex rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf owl:topObjectProperty ;
+                     rdfs:domain ismo:IDXListedShare ;
+                     rdfs:range ismo:EquityIndex .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#issuedBy
+ismo:issuedBy rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf owl:topObjectProperty ;
+              owl:inverseOf ismo:issuesShare ;
+              rdf:type owl:FunctionalProperty ;
+              rdfs:domain ismo:IDXListedShare ;
+              rdfs:range ismo:ListedIssuer .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#issuesShare
+ismo:issuesShare rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 rdfs:domain ismo:ListedIssuer ;
+                 rdfs:range ismo:IDXListedShare .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#listedInDES
+ismo:listedInDES rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 rdfs:domain ismo:FinancialInstrument ;
+                 rdfs:range ismo:ShariaSecuritiesList .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#listedOnBoard
+ismo:listedOnBoard rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf owl:topObjectProperty ;
+                   rdf:type owl:FunctionalProperty ;
+                   rdfs:domain ismo:IDXListedShare ;
+                   rdfs:range ismo:ListingBoard .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#operatedBy
+ismo:operatedBy rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf owl:topObjectProperty ;
+                rdf:type owl:FunctionalProperty ;
+                rdfs:domain ismo:ListingBoard ;
+                rdfs:range ismo:StockExchange .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#publishedBy
+ismo:publishedBy rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf owl:topObjectProperty ;
+                 rdf:type owl:FunctionalProperty ;
+                 rdfs:domain ismo:ShariaSecuritiesList ;
+                 rdfs:range ismo:CapitalMarketRegulator .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#screenedUnderRule
+ismo:screenedUnderRule rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf owl:topObjectProperty ;
+                       rdfs:domain ismo:ShariaSecuritiesList ;
+                       rdfs:range ismo:ShariaScreeningRule .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#triggersPriceEffect
+ismo:triggersPriceEffect rdf:type owl:ObjectProperty ;
+                         rdfs:subPropertyOf owl:topObjectProperty ;
+                         rdfs:domain ismo:CorporateAction ;
+                         rdfs:range ismo:MarketPriceEffect .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#usesTradingMechanism
+ismo:usesTradingMechanism rdf:type owl:ObjectProperty ;
+                          rdfs:subPropertyOf owl:topObjectProperty ;
+                          rdf:type owl:FunctionalProperty ;
+                          rdfs:domain ismo:ListingBoard ;
+                          rdfs:range ismo:TradingMechanism .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#cumDate
+ismo:cumDate rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdf:type owl:FunctionalProperty ;
+             rdfs:domain ismo:DividendAction ;
+             rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#displayCode
+ismo:displayCode rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdf:type owl:FunctionalProperty ;
+                 rdfs:domain ismo:IDXListedShare ;
+                 rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#dividendPerShareIDR
+ismo:dividendPerShareIDR rdf:type owl:DatatypeProperty ;
+                         rdfs:subPropertyOf owl:topDataProperty ;
+                         rdf:type owl:FunctionalProperty ;
+                         rdfs:domain ismo:DividendAction ;
+                         rdfs:range [ rdf:type rdfs:Datatype ;
+                                      owl:onDatatype xsd:decimal ;
+                                      owl:withRestrictions ( [ xsd:minInclusive 0.0
+                                                             ]
+                                                           )
+                                    ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#exDate
+ismo:exDate rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdf:type owl:FunctionalProperty ;
+            rdfs:domain ismo:DividendAction ;
+            rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#interestDebtRatio
+ismo:interestDebtRatio rdf:type owl:DatatypeProperty ;
+                       rdfs:subPropertyOf owl:topDataProperty ;
+                       rdf:type owl:FunctionalProperty ;
+                       rdfs:domain ismo:ListedIssuer ;
+                       rdfs:range [ rdf:type rdfs:Datatype ;
+                                    owl:onDatatype xsd:decimal ;
+                                    owl:withRestrictions ( [ xsd:minInclusive 0.0
+                                                           ]
+                                                           [ xsd:maxInclusive 1.0
+                                                           ]
+                                                         )
+                                  ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#issuerName
+ismo:issuerName rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdf:type owl:FunctionalProperty ;
+                rdfs:domain ismo:ListedIssuer ;
+                rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#listingDate
+ismo:listingDate rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdf:type owl:FunctionalProperty ;
+                 rdfs:domain ismo:IDXListedShare ;
+                 rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#maxDebtRatioThreshold
+ismo:maxDebtRatioThreshold rdf:type owl:DatatypeProperty ;
+                           rdfs:subPropertyOf owl:topDataProperty ;
+                           rdf:type owl:FunctionalProperty ;
+                           rdfs:domain ismo:ShariaScreeningRule ;
+                           rdfs:range [ rdf:type rdfs:Datatype ;
+                                        owl:onDatatype xsd:decimal ;
+                                        owl:withRestrictions ( [ xsd:minInclusive 0.0
+                                                               ]
+                                                               [ xsd:maxInclusive 1.0
+                                                               ]
+                                                             )
+                                      ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#maxNonHalalRatioThreshold
+ismo:maxNonHalalRatioThreshold rdf:type owl:DatatypeProperty ;
+                               rdfs:subPropertyOf owl:topDataProperty ;
+                               rdf:type owl:FunctionalProperty ;
+                               rdfs:domain ismo:ShariaScreeningRule ;
+                               rdfs:range [ rdf:type rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:minInclusive 0.0
+                                                                   ]
+                                                                   [ xsd:maxInclusive 1.0
+                                                                   ]
+                                                                 )
+                                          ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#nonHalalRevenueRatio
+ismo:nonHalalRevenueRatio rdf:type owl:DatatypeProperty ;
+                          rdfs:subPropertyOf owl:topDataProperty ;
+                          rdf:type owl:FunctionalProperty ;
+                          rdfs:domain ismo:ListedIssuer ;
+                          rdfs:range [ rdf:type rdfs:Datatype ;
+                                       owl:onDatatype xsd:decimal ;
+                                       owl:withRestrictions ( [ xsd:minInclusive 0.0
+                                                              ]
+                                                              [ xsd:maxInclusive 1.0
+                                                              ]
+                                                            )
+                                     ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#notationCode
+ismo:notationCode rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+                  rdf:type owl:FunctionalProperty ;
+                  rdfs:domain ismo:SpecialNotation ;
+                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#notationMeaning
+ismo:notationMeaning rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdf:type owl:FunctionalProperty ;
+                     rdfs:domain ismo:SpecialNotation ;
+                     rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#paymentDate
+ismo:paymentDate rdf:type owl:DatatypeProperty ;
+                 rdfs:subPropertyOf owl:topDataProperty ;
+                 rdf:type owl:FunctionalProperty ;
+                 rdfs:domain ismo:DividendAction ;
+                 rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#recordingDate
+ismo:recordingDate rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdf:type owl:FunctionalProperty ;
+                   rdfs:domain ismo:DividendAction ;
+                   rdfs:range xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#regulationRef
+ismo:regulationRef rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain ismo:RegulatoryClassification ;
+                   rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#tickerSymbol
+ismo:tickerSymbol rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+                  rdf:type owl:FunctionalProperty ;
+                  rdfs:domain ismo:IDXListedShare ;
+                  rdfs:range xsd:string .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#totalCashDividendIDR
+ismo:totalCashDividendIDR rdf:type owl:DatatypeProperty ;
+                          rdfs:subPropertyOf owl:topDataProperty ;
+                          rdf:type owl:FunctionalProperty ;
+                          rdfs:domain ismo:DividendAction ;
+                          rdfs:range [ rdf:type rdfs:Datatype ;
+                                       owl:onDatatype xsd:decimal ;
+                                       owl:withRestrictions ( [ xsd:minInclusive 0.0
+                                                              ]
+                                                            )
+                                     ] .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#AccelerationBoard
+ismo:AccelerationBoard rdf:type owl:Class ;
+                       rdfs:subClassOf ismo:ListingBoard .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#AutoRejectionRule
+ismo:AutoRejectionRule rdf:type owl:Class ;
+                       rdfs:subClassOf ismo:MarketInfrastructure .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#BankruptcyOrPKPUNotation
+ismo:BankruptcyOrPKPUNotation rdf:type owl:Class ;
+                              rdfs:subClassOf ismo:SpecialNotation .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#BusinessActivity
+ismo:BusinessActivity rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#CapitalMarketRegulator
+ismo:CapitalMarketRegulator rdf:type owl:Class ;
+                            rdfs:subClassOf ismo:RegulatoryAgency .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#CashDividend
+ismo:CashDividend rdf:type owl:Class ;
+                  rdfs:subClassOf ismo:DividendAction ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty ismo:triggersPriceEffect ;
+                                    owl:someValuesFrom ismo:ExDividendPriceAdjustment
+                                  ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ComplianceReportingNotation
+ismo:ComplianceReportingNotation rdf:type owl:Class ;
+                                 rdfs:subClassOf ismo:SpecialNotation .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#CompositeIndex
+ismo:CompositeIndex rdf:type owl:Class ;
+                    rdfs:subClassOf ismo:EquityIndex .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ContinuousAuction
+ismo:ContinuousAuction rdf:type owl:Class ;
+                       rdfs:subClassOf ismo:TradingMechanism ;
+                       owl:disjointWith ismo:FullCallAuction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ConventionalIssuer
+ismo:ConventionalIssuer rdf:type owl:Class ;
+                        rdfs:subClassOf ismo:ListedIssuer ;
+                        owl:disjointWith ismo:ShariaIssuer .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#CorporateAction
+ismo:CorporateAction rdf:type owl:Class ;
+                     rdfs:subClassOf fibo-cae-ce-act:CorporateAction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#DevelopmentBoard
+ismo:DevelopmentBoard rdf:type owl:Class ;
+                      rdfs:subClassOf ismo:ListingBoard .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#DividendAction
+ismo:DividendAction rdf:type owl:Class ;
+                    rdfs:subClassOf ismo:CorporateAction ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:cumDate ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onDataRange xsd:dateTime
+                                    ] ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:exDate ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onDataRange xsd:dateTime
+                                    ] ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:paymentDate ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onDataRange xsd:dateTime
+                                    ] ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:recordingDate ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onDataRange xsd:dateTime
+                                    ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#EquityIndex
+ismo:EquityIndex rdf:type owl:Class ;
+                 owl:equivalentClass [ owl:intersectionOf ( ismo:MarketInfrastructure
+                                                            fibo-ind-mkt-bas:EquityIndex
+                                                          ) ;
+                                       rdf:type owl:Class
+                                     ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#EquitySecurity
+ismo:EquitySecurity rdf:type owl:Class ;
+                    rdfs:subClassOf ismo:FinancialInstrument .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ExDividendPriceAdjustment
+ismo:ExDividendPriceAdjustment rdf:type owl:Class ;
+                               rdfs:subClassOf ismo:MarketPriceEffect .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#FinancialDistressNotation
+ismo:FinancialDistressNotation rdf:type owl:Class ;
+                               rdfs:subClassOf ismo:SpecialNotation .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#FinancialInstrument
+ismo:FinancialInstrument rdf:type owl:Class ;
+                         rdfs:subClassOf fibo-fbc-fi-fi:FinancialInstrument .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#FlaggedShariaShare
+ismo:FlaggedShariaShare rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( ismo:ShariaCompliantShare
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty ismo:hasSpecialNotation ;
+                                                                     owl:someValuesFrom ismo:SpecialNotation
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] ;
+                        rdfs:subClassOf ismo:IDXListedShare .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#FullCallAuction
+ismo:FullCallAuction rdf:type owl:Class ;
+                     rdfs:subClassOf ismo:TradingMechanism .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#GamblingActivity
+ismo:GamblingActivity rdf:type owl:Class ;
+                      rdfs:subClassOf ismo:ProhibitedBusinessActivity .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#HaramOrHarmfulProductActivity
+ismo:HaramOrHarmfulProductActivity rdf:type owl:Class ;
+                                   rdfs:subClassOf ismo:ProhibitedBusinessActivity .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#IDXICSector
+ismo:IDXICSector rdf:type owl:Class ;
+                 rdfs:subClassOf ismo:RegulatoryClassification .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#IDXListedShare
+ismo:IDXListedShare rdf:type owl:Class ;
+                    rdfs:subClassOf ismo:EquitySecurity ,
+                                    fibo-sec-eq-eq:CommonShare ,
+                                    fibo-sec-sec-lst:ListedSecurity ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:issuedBy ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onClass ismo:ListedIssuer
+                                    ] ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:displayCode ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onDataRange xsd:string
+                                    ] ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:tickerSymbol ;
+                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                      owl:onDataRange xsd:string
+                                    ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#IncidentalDES
+ismo:IncidentalDES rdf:type owl:Class ;
+                   rdfs:subClassOf ismo:ShariaSecuritiesList ;
+                   owl:disjointWith ismo:PeriodicDES .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#InterestBasedFinancialActivity
+ismo:InterestBasedFinancialActivity rdf:type owl:Class ;
+                                    rdfs:subClassOf ismo:ProhibitedBusinessActivity .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#InterimCashDividend
+ismo:InterimCashDividend rdf:type owl:Class ;
+                         rdfs:subClassOf ismo:DividendAction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#LiquidIndex
+ismo:LiquidIndex rdf:type owl:Class ;
+                 rdfs:subClassOf ismo:EquityIndex .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ListedIssuer
+ismo:ListedIssuer rdf:type owl:Class ;
+                  rdfs:subClassOf ismo:MarketParticipant ,
+                                  fibo-be-le-cb:StockCorporation ,
+                                  fibo-fbc-fi-fi:Issuer ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty ismo:conductsBusinessActivity ;
+                                    owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                    owl:onClass ismo:BusinessActivity
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty ismo:belongsToSector ;
+                                    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                    owl:onClass ismo:IDXICSector
+                                  ] ,
+                                  [ rdf:type owl:Restriction ;
+                                    owl:onProperty ismo:issuerName ;
+                                    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                    owl:onDataRange xsd:string
+                                  ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ListingBoard
+ismo:ListingBoard rdf:type owl:Class ;
+                  rdfs:subClassOf ismo:MarketInfrastructure .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#MainBoard
+ismo:MainBoard rdf:type owl:Class ;
+               rdfs:subClassOf ismo:ListingBoard .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#MarketInfrastructure
+ismo:MarketInfrastructure rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#MarketParticipant
+ismo:MarketParticipant rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#MarketPriceEffect
+ismo:MarketPriceEffect rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#MultiVotingOrNewEconNotation
+ismo:MultiVotingOrNewEconNotation rdf:type owl:Class ;
+                                  rdfs:subClassOf ismo:SpecialNotation .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#NewEconomyBoard
+ismo:NewEconomyBoard rdf:type owl:Class ;
+                     rdfs:subClassOf ismo:ListingBoard .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#NonShariaShare
+ismo:NonShariaShare rdf:type owl:Class ;
+                    owl:equivalentClass [ owl:intersectionOf ( ismo:IDXListedShare
+                                                               [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty ismo:issuedBy ;
+                                                                 owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                      owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                                                                      owl:onProperty ismo:conductsBusinessActivity ;
+                                                                                                      owl:someValuesFrom ismo:ProhibitedBusinessActivity
+                                                                                                    ]
+                                                                                                    [ rdf:type owl:Restriction ;
+                                                                                                      owl:onProperty ismo:interestDebtRatio ;
+                                                                                                      owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                           owl:onDatatype xsd:decimal ;
+                                                                                                                           owl:withRestrictions ( [ xsd:minExclusive 0.45
+                                                                                                                                                  ]
+                                                                                                                                                )
+                                                                                                                         ]
+                                                                                                    ]
+                                                                                                    [ rdf:type owl:Restriction ;
+                                                                                                      owl:onProperty ismo:nonHalalRevenueRatio ;
+                                                                                                      owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                           owl:onDatatype xsd:decimal ;
+                                                                                                                           owl:withRestrictions ( [ xsd:minExclusive 0.05
+                                                                                                                                                  ]
+                                                                                                                                                )
+                                                                                                                         ]
+                                                                                                    ]
+                                                                                                  )
+                                                                                    ]
+                                                               ]
+                                                             ) ;
+                                          rdf:type owl:Class
+                                        ] ;
+                    rdfs:subClassOf ismo:IDXListedShare ;
+                    owl:disjointWith ismo:ShariaCompliantShare .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#OtherShariaSecurity
+ismo:OtherShariaSecurity rdf:type owl:Class ;
+                         rdfs:subClassOf ismo:FinancialInstrument .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PeriodicDES
+ismo:PeriodicDES rdf:type owl:Class ;
+                 rdfs:subClassOf ismo:ShariaSecuritiesList .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PermissibleBusinessActivity
+ismo:PermissibleBusinessActivity rdf:type owl:Class ;
+                                 rdfs:subClassOf ismo:BusinessActivity ;
+                                 owl:disjointWith ismo:ProhibitedBusinessActivity .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ProhibitedBusinessActivity
+ismo:ProhibitedBusinessActivity rdf:type owl:Class ;
+                                rdfs:subClassOf ismo:BusinessActivity .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#RegulatoryAgency
+ismo:RegulatoryAgency rdf:type owl:Class ;
+                      rdfs:subClassOf ismo:MarketParticipant ,
+                                      fibo-fbc-fct-rga:RegulatoryAgency .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#RegulatoryClassification
+ismo:RegulatoryClassification rdf:type owl:Class ;
+                              rdfs:subClassOf fibo-fnd-arr-cls:Classifier .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#RegulatorySanctionNotation
+ismo:RegulatorySanctionNotation rdf:type owl:Class ;
+                                rdfs:subClassOf ismo:SpecialNotation .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#RightsIssueAction
+ismo:RightsIssueAction rdf:type owl:Class ;
+                       rdfs:subClassOf ismo:CorporateAction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ScreenedShariaShare
+ismo:ScreenedShariaShare rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( ismo:IDXListedShare
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty ismo:issuedBy ;
+                                                                      owl:someValuesFrom [ owl:intersectionOf ( ismo:ConventionalIssuer
+                                                                                                                [ rdf:type owl:Restriction ;
+                                                                                                                  owl:onProperty ismo:conductsBusinessActivity ;
+                                                                                                                  owl:someValuesFrom ismo:PermissibleBusinessActivity
+                                                                                                                ]
+                                                                                                                [ rdf:type owl:Restriction ;
+                                                                                                                  owl:onProperty ismo:interestDebtRatio ;
+                                                                                                                  owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                                       owl:onDatatype xsd:decimal ;
+                                                                                                                                       owl:withRestrictions ( [ xsd:maxInclusive 0.45
+                                                                                                                                                              ]
+                                                                                                                                                            )
+                                                                                                                                     ]
+                                                                                                                ]
+                                                                                                                [ rdf:type owl:Restriction ;
+                                                                                                                  owl:onProperty ismo:nonHalalRevenueRatio ;
+                                                                                                                  owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                                                                       owl:onDatatype xsd:decimal ;
+                                                                                                                                       owl:withRestrictions ( [ xsd:maxInclusive 0.05
+                                                                                                                                                              ]
+                                                                                                                                                            )
+                                                                                                                                     ]
+                                                                                                                ]
+                                                                                                              ) ;
+                                                                                           rdf:type owl:Class
+                                                                                         ]
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:subClassOf ismo:ShariaCompliantShare ;
+                         owl:disjointWith ismo:ShariaIssuerShare .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ShariaCompliantShare
+ismo:ShariaCompliantShare rdf:type owl:Class ;
+                          rdfs:subClassOf ismo:IDXListedShare .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ShariaIndex
+ismo:ShariaIndex rdf:type owl:Class ;
+                 rdfs:subClassOf ismo:EquityIndex .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ShariaIssuer
+ismo:ShariaIssuer rdf:type owl:Class ;
+                  rdfs:subClassOf ismo:ListedIssuer .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ShariaIssuerShare
+ismo:ShariaIssuerShare rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( ismo:IDXListedShare
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty ismo:issuedBy ;
+                                                                    owl:someValuesFrom ismo:ShariaIssuer
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf ismo:ShariaCompliantShare .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ShariaScreeningRule
+ismo:ShariaScreeningRule rdf:type owl:Class ;
+                         rdfs:subClassOf ismo:RegulatoryClassification .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ShariaSecuritiesList
+ismo:ShariaSecuritiesList rdf:type owl:Class ;
+                          rdfs:subClassOf ismo:RegulatoryClassification ,
+                                          fibo-fnd-arr-doc:Document ,
+                                          fibo-fnd-arr-doc:Record .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#SpecialMonitoringNotation
+ismo:SpecialMonitoringNotation rdf:type owl:Class ;
+                               rdfs:subClassOf ismo:SpecialNotation .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#SpecialNotation
+ismo:SpecialNotation rdf:type owl:Class ;
+                     rdfs:subClassOf ismo:RegulatoryClassification .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#StockExchange
+ismo:StockExchange rdf:type owl:Class ;
+                   rdfs:subClassOf ismo:RegulatoryAgency ,
+                                   fibo-fbc-fct-mkt:Exchange .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#StockSplitAction
+ismo:StockSplitAction rdf:type owl:Class ;
+                      rdfs:subClassOf ismo:CorporateAction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#TradingMechanism
+ismo:TradingMechanism rdf:type owl:Class ;
+                      rdfs:subClassOf ismo:MarketInfrastructure .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#UncertaintyRiskActivity
+ismo:UncertaintyRiskActivity rdf:type owl:Class ;
+                             rdfs:subClassOf ismo:ProhibitedBusinessActivity .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#WatchlistBoard
+ismo:WatchlistBoard rdf:type owl:Class ;
+                    rdfs:subClassOf ismo:ListingBoard ,
+                                    [ rdf:type owl:Restriction ;
+                                      owl:onProperty ismo:usesTradingMechanism ;
+                                      owl:someValuesFrom ismo:FullCallAuction
+                                    ] .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#WatchlistListedShare
+ismo:WatchlistListedShare rdf:type owl:Class ;
+                          owl:equivalentClass [ owl:intersectionOf ( ismo:IDXListedShare
+                                                                     [ rdf:type owl:Class ;
+                                                                       owl:unionOf ( [ rdf:type owl:Restriction ;
+                                                                                       owl:onProperty ismo:hasSpecialNotation ;
+                                                                                       owl:someValuesFrom ismo:SpecialMonitoringNotation
+                                                                                     ]
+                                                                                     [ rdf:type owl:Restriction ;
+                                                                                       owl:onProperty ismo:listedOnBoard ;
+                                                                                       owl:someValuesFrom ismo:WatchlistBoard
+                                                                                     ]
+                                                                                   )
+                                                                     ]
+                                                                   ) ;
+                                                rdf:type owl:Class
+                                              ] ;
+                          rdfs:subClassOf ismo:IDXListedShare .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/StockCorporation
+fibo-be-le-cb:StockCorporation rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions/CorporateAction
+fibo-cae-ce-act:CorporateAction rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument
+fibo-fbc-fi-fi:FinancialInstrument rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Issuer
+fibo-fbc-fi-fi:Issuer rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/Exchange
+fibo-fbc-fct-mkt:Exchange rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/RegulatoryAgencies/RegulatoryAgency
+fibo-fbc-fct-rga:RegulatoryAgency rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/Classifier
+fibo-fnd-arr-cls:Classifier rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/Document
+fibo-fnd-arr-doc:Document rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/Record
+fibo-fnd-arr-doc:Record rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/EquityIndex
+fibo-ind-mkt-bas:EquityIndex rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/CommonShare
+fibo-sec-eq-eq:CommonShare rdf:type owl:Class .
+
+
+###  https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/ListedSecurity
+fibo-sec-sec-lst:ListedSecurity rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ASII_Share
+ismo:ASII_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasCorporateAction ismo:Dividen_ASII ;
+                ismo:includedInIndex ismo:Indeks_ISSI ,
+                                     ismo:Indeks_JII ;
+                ismo:issuedBy ismo:PT_ASII ;
+                ismo:listedInDES ismo:DES_Periodik_2025_II ;
+                ismo:listedOnBoard ismo:Papan_Utama ;
+                ismo:displayCode "ASII" ;
+                ismo:tickerSymbol "ASII" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Aturan_ARA_ARB_FCA
+ismo:Aturan_ARA_ARB_FCA rdf:type owl:NamedIndividual ,
+                                 ismo:AutoRejectionRule ;
+                        rdfs:comment "Batas ARA/ARB Papan Pemantauan Khusus (FCA): 10% atau Rp1 untuk harga Rp1-Rp10." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Aturan_ARA_ARB_Reguler
+ismo:Aturan_ARA_ARB_Reguler rdf:type owl:NamedIndividual ,
+                                     ismo:AutoRejectionRule ;
+                            rdfs:comment "Batas simetris/asimetris reguler: Rp50-200 (35%), Rp200-5000 (25%), >Rp5000 (20%); ARB sesuai ketentuan BEI berlaku." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#BANK_Share
+ismo:BANK_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:includedInIndex ismo:Indeks_ISSI ;
+                ismo:issuedBy ismo:PT_BANK ;
+                ismo:listedInDES ismo:DES_Periodik_2025_II ;
+                ismo:listedOnBoard ismo:Papan_Pengembangan ;
+                ismo:displayCode "BANK" ;
+                ismo:tickerSymbol "BANK" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#BBCA_Share
+ismo:BBCA_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasCorporateAction ismo:Dividen_Interim_BBCA ,
+                                        ismo:StockSplit_BBCA ;
+                ismo:includedInIndex ismo:Indeks_IHSG ,
+                                     ismo:Indeks_LQ45 ;
+                ismo:issuedBy ismo:PT_BBCA ;
+                ismo:listedOnBoard ismo:Papan_Utama ;
+                ismo:displayCode "BBCA" ;
+                ismo:tickerSymbol "BBCA" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#BBRI_Share
+ismo:BBRI_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasCorporateAction ismo:Dividen_BBRI ;
+                ismo:includedInIndex ismo:Indeks_IHSG ,
+                                     ismo:Indeks_LQ45 ;
+                ismo:issuedBy ismo:PT_BBRI ;
+                ismo:listedOnBoard ismo:Papan_Utama ;
+                ismo:displayCode "BBRI" ;
+                ismo:tickerSymbol "BBRI" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#BEI_IDX
+ismo:BEI_IDX rdf:type owl:NamedIndividual ,
+                      ismo:StockExchange ;
+             rdfs:label "Bursa Efek Indonesia (IDX)" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#BRIS_Share
+ismo:BRIS_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasCorporateAction ismo:Dividen_BRIS ,
+                                        ismo:RightsIssue_BRIS ;
+                ismo:includedInIndex ismo:Indeks_ISSI ,
+                                     ismo:Indeks_JII ;
+                ismo:issuedBy ismo:PT_BRIS ;
+                ismo:listedInDES ismo:DES_Periodik_2025_II ;
+                ismo:listedOnBoard ismo:Papan_Utama ;
+                ismo:displayCode "BRIS" ;
+                ismo:tickerSymbol "BRIS" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#DES_Insidentil_OJK
+ismo:DES_Insidentil_OJK rdf:type owl:NamedIndividual ,
+                                 ismo:IncidentalDES ;
+                        ismo:publishedBy ismo:OJK ;
+                        ismo:screenedUnderRule ismo:POJK_No_8_Tahun_2025 ;
+                        rdfs:comment "Diterbitkan OJK sewaktu-waktu untuk emiten IPO atau aksi korporasi tertentu." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#DES_Periodik_2025_II
+ismo:DES_Periodik_2025_II rdf:type owl:NamedIndividual ,
+                                   ismo:PeriodicDES ;
+                          ismo:publishedBy ismo:OJK ;
+                          ismo:screenedUnderRule ismo:POJK_No_8_Tahun_2025 ;
+                          ismo:regulationRef "KEP-28/D.04/2025" ;
+                          rdfs:comment "Diterbitkan OJK berkala setiap Mei dan November" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Dividen_ASII
+ismo:Dividen_ASII rdf:type owl:NamedIndividual ,
+                           ismo:CashDividend ;
+                  ismo:triggersPriceEffect ismo:Efek_Penyesuaian_ExDividend ;
+                  ismo:cumDate "2026-10-12T00:00:00"^^xsd:dateTime ;
+                  ismo:dividendPerShareIDR 98 ;
+                  ismo:exDate "2026-10-13T00:00:00"^^xsd:dateTime ;
+                  ismo:paymentDate "2026-10-30T00:00:00"^^xsd:dateTime ;
+                  ismo:recordingDate "2026-10-14T00:00:00"^^xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Dividen_BBRI
+ismo:Dividen_BBRI rdf:type owl:NamedIndividual ,
+                           ismo:CashDividend ;
+                  ismo:triggersPriceEffect ismo:Efek_Penyesuaian_ExDividend ;
+                  ismo:cumDate "2026-04-20T00:00:00"^^xsd:dateTime ;
+                  ismo:exDate "2026-04-21T00:00:00"^^xsd:dateTime ;
+                  ismo:paymentDate "2026-05-08T00:00:00"^^xsd:dateTime ;
+                  ismo:recordingDate "2026-04-22T00:00:00"^^xsd:dateTime ;
+                  ismo:totalCashDividendIDR 31470000000000 ;
+                  rdfs:comment "Investor berhak menerima dividen jika memegang saham hingga penutupan perdagangan pada Cum Date." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Dividen_BRIS
+ismo:Dividen_BRIS rdf:type owl:NamedIndividual ,
+                           ismo:CashDividend ;
+                  ismo:triggersPriceEffect ismo:Efek_Penyesuaian_ExDividend ;
+                  ismo:cumDate "2026-05-13T00:00:00"^^xsd:dateTime ;
+                  ismo:exDate "2026-05-18T00:00:00"^^xsd:dateTime ;
+                  ismo:paymentDate "2026-06-05T00:00:00"^^xsd:dateTime ;
+                  ismo:recordingDate "2026-05-19T00:00:00"^^xsd:dateTime ;
+                  ismo:totalCashDividendIDR 1510000000000 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Dividen_ICBP
+ismo:Dividen_ICBP rdf:type owl:NamedIndividual ,
+                           ismo:CashDividend ;
+                  ismo:triggersPriceEffect ismo:Efek_Penyesuaian_ExDividend ;
+                  ismo:cumDate "2026-07-06T00:00:00"^^xsd:dateTime ;
+                  ismo:exDate "2026-07-07T00:00:00"^^xsd:dateTime ;
+                  ismo:paymentDate "2026-07-28T00:00:00"^^xsd:dateTime ;
+                  ismo:recordingDate "2026-07-08T00:00:00"^^xsd:dateTime ;
+                  ismo:totalCashDividendIDR 3090000000000 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Dividen_Interim_BBCA
+ismo:Dividen_Interim_BBCA rdf:type owl:NamedIndividual ,
+                                   ismo:InterimCashDividend ;
+                          ismo:triggersPriceEffect ismo:Efek_Penyesuaian_ExDividend ;
+                          ismo:cumDate "2026-11-27T00:00:00"^^xsd:dateTime ;
+                          ismo:dividendPerShareIDR 35 ;
+                          ismo:exDate "2026-11-30T00:00:00"^^xsd:dateTime ;
+                          ismo:paymentDate "2026-12-16T00:00:00"^^xsd:dateTime ;
+                          ismo:recordingDate "2026-12-01T00:00:00"^^xsd:dateTime .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Dividen_TLKM
+ismo:Dividen_TLKM rdf:type owl:NamedIndividual ,
+                           ismo:CashDividend ;
+                  ismo:triggersPriceEffect ismo:Efek_Penyesuaian_ExDividend ;
+                  ismo:cumDate "2026-06-17T00:00:00"^^xsd:dateTime ;
+                  ismo:exDate "2026-06-18T00:00:00"^^xsd:dateTime ;
+                  ismo:paymentDate "2026-07-10T00:00:00"^^xsd:dateTime ;
+                  ismo:recordingDate "2026-06-19T00:00:00"^^xsd:dateTime ;
+                  ismo:totalCashDividendIDR 22000000000000 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Efek_Penyesuaian_ExDividend
+ismo:Efek_Penyesuaian_ExDividend rdf:type owl:NamedIndividual ,
+                                          ismo:ExDividendPriceAdjustment ;
+                                 rdfs:comment "Pada Ex-Date pembeli saham tidak lagi berhak atas dividen sehingga harga teoretis saham cenderung turun sebesar nominal dividen per saham." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#ICBP_Share
+ismo:ICBP_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasCorporateAction ismo:Dividen_ICBP ;
+                ismo:includedInIndex ismo:Indeks_ISSI ,
+                                     ismo:Indeks_JII ;
+                ismo:issuedBy ismo:PT_ICBP ;
+                ismo:listedInDES ismo:DES_Periodik_2025_II ;
+                ismo:listedOnBoard ismo:Papan_Utama ;
+                ismo:displayCode "ICBP" ;
+                ismo:tickerSymbol "ICBP" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Indeks_IHSG
+ismo:Indeks_IHSG rdf:type owl:NamedIndividual ,
+                          ismo:CompositeIndex ;
+                 rdfs:label "IHSG" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Indeks_ISSI
+ismo:Indeks_ISSI rdf:type owl:NamedIndividual ,
+                          ismo:ShariaIndex ;
+                 rdfs:label "ISSI" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Indeks_JII
+ismo:Indeks_JII rdf:type owl:NamedIndividual ,
+                         ismo:ShariaIndex ;
+                rdfs:label "JII" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Indeks_LQ45
+ismo:Indeks_LQ45 rdf:type owl:NamedIndividual ,
+                          ismo:LiquidIndex ;
+                 rdfs:label "LQ45" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#JMAS_Share
+ismo:JMAS_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasSpecialNotation ismo:Notasi_L ,
+                                        ismo:Notasi_Y ;
+                ismo:issuedBy ismo:PT_JMAS ;
+                ismo:listedInDES ismo:DES_Periodik_2025_II ;
+                ismo:listedOnBoard ismo:Papan_Pengembangan ;
+                ismo:displayCode "JMAS.LY" ;
+                ismo:tickerSymbol "JMAS" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#LAPD_Share
+ismo:LAPD_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasSpecialNotation ismo:Notasi_E ,
+                                        ismo:Notasi_X ;
+                ismo:issuedBy ismo:PT_LAPD ;
+                ismo:listedOnBoard ismo:Papan_Pemantauan_Khusus ;
+                ismo:displayCode "LAPD.EX" ;
+                ismo:tickerSymbol "LAPD" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#MTPS_Share
+ismo:MTPS_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasSpecialNotation ismo:Notasi_S ,
+                                        ismo:Notasi_X ;
+                ismo:issuedBy ismo:PT_MTPS ;
+                ismo:listedOnBoard ismo:Papan_Pemantauan_Khusus ;
+                ismo:displayCode "MTPS.SX" ;
+                ismo:tickerSymbol "MTPS" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Mekanisme_Continuous_Auction
+ismo:Mekanisme_Continuous_Auction rdf:type owl:NamedIndividual ,
+                                           ismo:ContinuousAuction ;
+                                  rdfs:comment "Lelang berkelanjutan pada papan reguler BEI." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Mekanisme_Full_Call_Auction
+ismo:Mekanisme_Full_Call_Auction rdf:type owl:NamedIndividual ,
+                                          ismo:FullCallAuction ;
+                                 rdfs:comment "Lelang berkala penuh (FCA) khusus Papan Pemantauan Khusus." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_A
+ismo:Notasi_A rdf:type owl:NamedIndividual ,
+                       ismo:FinancialDistressNotation ;
+              ismo:notationCode "A" ;
+              ismo:notationMeaning "Adanya Opini Tidak Wajar (Adverse) dari Akuntan Publik" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_B
+ismo:Notasi_B rdf:type owl:NamedIndividual ,
+                       ismo:BankruptcyOrPKPUNotation ;
+              ismo:notationCode "B" ;
+              ismo:notationMeaning "Adanya permohonan Pernyataan Pailit, permohonan pembatalan perdamaian, atau dalam kondisi pailit" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_C
+ismo:Notasi_C rdf:type owl:NamedIndividual ,
+                       ismo:RegulatorySanctionNotation ;
+              ismo:notationCode "C" ;
+              ismo:notationMeaning "Kejadian perkara hukum terhadap Perusahaan Tercatat, Anak Perusahaan Tercatat dan/atau anggota Direksi dan anggota Dewan Komisaris Perusahaan Tercatat yang berdampak Material." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_D
+ismo:Notasi_D rdf:type owl:NamedIndividual ,
+                       ismo:FinancialDistressNotation ;
+              ismo:notationCode "D" ;
+              ismo:notationMeaning "Adanya Opini \"Tidak Menyatakan Pendapat (Disclaimer)\" dari Akuntan Publik" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_E
+ismo:Notasi_E rdf:type owl:NamedIndividual ,
+                       ismo:FinancialDistressNotation ;
+              ismo:notationCode "E" ;
+              ismo:notationMeaning "Laporan keuangan terakhir menunjukkan ekuitas negatif" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_F
+ismo:Notasi_F rdf:type owl:NamedIndividual ,
+                       ismo:RegulatorySanctionNotation ;
+              ismo:notationCode "F" ;
+              ismo:notationMeaning "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran ringan" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_G
+ismo:Notasi_G rdf:type owl:NamedIndividual ,
+                       ismo:RegulatorySanctionNotation ;
+              ismo:notationCode "G" ;
+              ismo:notationMeaning "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran sedang" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_I
+ismo:Notasi_I rdf:type owl:NamedIndividual ,
+                       ismo:MultiVotingOrNewEconNotation ;
+              ismo:notationCode "I" ;
+              ismo:notationMeaning "Perusahaan Tercatat yang tidak menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_K
+ismo:Notasi_K rdf:type owl:NamedIndividual ,
+                       ismo:MultiVotingOrNewEconNotation ;
+              ismo:notationCode "K" ;
+              ismo:notationMeaning "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_L
+ismo:Notasi_L rdf:type owl:NamedIndividual ,
+                       ismo:ComplianceReportingNotation ;
+              ismo:notationCode "L" ;
+              ismo:notationMeaning "Perusahaan Tercatat belum menyampaikan laporan keuangan" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_M
+ismo:Notasi_M rdf:type owl:NamedIndividual ,
+                       ismo:BankruptcyOrPKPUNotation ;
+              ismo:notationCode "M" ;
+              ismo:notationMeaning "Adanya permohonan Penundaan Kewajiban Pembayaran Utang (PKPU)" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_N
+ismo:Notasi_N rdf:type owl:NamedIndividual ,
+                       ismo:MultiVotingOrNewEconNotation ;
+              ismo:notationCode "N" ;
+              ismo:notationMeaning "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tidak tercatat di Papan Ekonomi Baru" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_P
+ismo:Notasi_P rdf:type owl:NamedIndividual ,
+                       ismo:ComplianceReportingNotation ;
+              ismo:notationCode "P" ;
+              ismo:notationMeaning "Tidak memenuhi ketentuan Saham Free Float untuk tetap tercatat di Bursa" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_Q
+ismo:Notasi_Q rdf:type owl:NamedIndividual ,
+                       ismo:RegulatorySanctionNotation ;
+              ismo:notationCode "Q" ;
+              ismo:notationMeaning "Pembatasan kegiatan usaha Perusahaan Tercatat dan/atau anak Perusahaan Tercatat oleh regulator" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_S
+ismo:Notasi_S rdf:type owl:NamedIndividual ,
+                       ismo:FinancialDistressNotation ;
+              ismo:notationCode "S" ;
+              ismo:notationMeaning "Laporan keuangan terakhir menunjukkan tidak ada pendapatan usaha" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_V
+ismo:Notasi_V rdf:type owl:NamedIndividual ,
+                       ismo:RegulatorySanctionNotation ;
+              ismo:notationCode "V" ;
+              ismo:notationMeaning "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran berat" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_X
+ismo:Notasi_X rdf:type owl:NamedIndividual ,
+                       ismo:SpecialMonitoringNotation ;
+              ismo:notationCode "X" ;
+              ismo:notationMeaning "Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Notasi_Y
+ismo:Notasi_Y rdf:type owl:NamedIndividual ,
+                       ismo:ComplianceReportingNotation ;
+              ismo:notationCode "Y" ;
+              ismo:notationMeaning "Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#OJK
+ismo:OJK rdf:type owl:NamedIndividual ,
+                  ismo:CapitalMarketRegulator ;
+         rdfs:label "Otoritas Jasa Keuangan" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#POJK_No_8_Tahun_2025
+ismo:POJK_No_8_Tahun_2025 rdf:type owl:NamedIndividual ,
+                                   ismo:ShariaScreeningRule ;
+                          ismo:maxDebtRatioThreshold 0.45 ;
+                          ismo:maxNonHalalRatioThreshold 0.05 ;
+                          ismo:regulationRef "POJK No. 8 Tahun 2025" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_ASII
+ismo:PT_ASII rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Perindustrian ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:interestDebtRatio 0.31 ;
+             ismo:issuerName "PT Astra International Tbk" ;
+             ismo:nonHalalRevenueRatio 0.02 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_BANK
+ismo:PT_BANK rdf:type owl:NamedIndividual ,
+                      ismo:ShariaIssuer ;
+             ismo:belongsToSector ismo:Sektor_Keuangan ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:issuerName "PT Bank Aladin Syariah Tbk" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_BBCA
+ismo:PT_BBCA rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Keuangan ;
+             ismo:conductsBusinessActivity ismo:Usaha_Perbankan_Konvensional ;
+             ismo:issuerName "PT Bank Central Asia Tbk" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_BBRI
+ismo:PT_BBRI rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Keuangan ;
+             ismo:conductsBusinessActivity ismo:Usaha_Perbankan_Konvensional ;
+             ismo:issuerName "PT Bank Rakyat Indonesia (Persero) Tbk" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_BRIS
+ismo:PT_BRIS rdf:type owl:NamedIndividual ,
+                      ismo:ShariaIssuer ;
+             ismo:belongsToSector ismo:Sektor_Keuangan ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:issuerName "PT Bank Syariah Indonesia Tbk" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_ICBP
+ismo:PT_ICBP rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Barang_Konsumen_Primer ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:interestDebtRatio 0.35 ;
+             ismo:issuerName "PT Indofood CBP Sukses Makmur Tbk" ;
+             ismo:nonHalalRevenueRatio 0.01 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_JMAS
+ismo:PT_JMAS rdf:type owl:NamedIndividual ,
+                      ismo:ShariaIssuer ;
+             ismo:belongsToSector ismo:Sektor_Keuangan ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:issuerName "PT Asuransi Jiwa Syariah Jasa Mitra Abadi Tbk" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_LAPD
+ismo:PT_LAPD rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Perindustrian ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:interestDebtRatio 0.65 ;
+             ismo:issuerName "PT JSI Sinergi Internasional Tbk" ;
+             ismo:nonHalalRevenueRatio 0.02 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_MTPS
+ismo:PT_MTPS rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Barang_Konsumen_Primer ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:interestDebtRatio 0.55 ;
+             ismo:issuerName "PT Meta Epsi Tbk" ;
+             ismo:nonHalalRevenueRatio 0.03 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_SMGR
+ismo:PT_SMGR rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Perindustrian ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:interestDebtRatio 0.25 ;
+             ismo:issuerName "PT Semen Indonesia (Persero) Tbk" ;
+             ismo:nonHalalRevenueRatio 0.01 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#PT_TLKM
+ismo:PT_TLKM rdf:type owl:NamedIndividual ,
+                      ismo:ConventionalIssuer ;
+             ismo:belongsToSector ismo:Sektor_Infrastruktur ;
+             ismo:conductsBusinessActivity ismo:Usaha_Halal_Umum ;
+             ismo:interestDebtRatio 0.28 ;
+             ismo:issuerName "PT Telkom Indonesia (Persero) Tbk" ;
+             ismo:nonHalalRevenueRatio 0.01 .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Papan_Akselerasi
+ismo:Papan_Akselerasi rdf:type owl:NamedIndividual ,
+                               ismo:AccelerationBoard ;
+                      ismo:governedByAutoRejection ismo:Aturan_ARA_ARB_Reguler ;
+                      ismo:operatedBy ismo:BEI_IDX ;
+                      ismo:usesTradingMechanism ismo:Mekanisme_Continuous_Auction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Papan_Ekonomi_Baru
+ismo:Papan_Ekonomi_Baru rdf:type owl:NamedIndividual ,
+                                 ismo:NewEconomyBoard ;
+                        ismo:governedByAutoRejection ismo:Aturan_ARA_ARB_Reguler ;
+                        ismo:operatedBy ismo:BEI_IDX ;
+                        ismo:usesTradingMechanism ismo:Mekanisme_Continuous_Auction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Papan_Pemantauan_Khusus
+ismo:Papan_Pemantauan_Khusus rdf:type owl:NamedIndividual ,
+                                      ismo:WatchlistBoard ;
+                             ismo:governedByAutoRejection ismo:Aturan_ARA_ARB_FCA ;
+                             ismo:operatedBy ismo:BEI_IDX ;
+                             ismo:usesTradingMechanism ismo:Mekanisme_Full_Call_Auction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Papan_Pengembangan
+ismo:Papan_Pengembangan rdf:type owl:NamedIndividual ,
+                                 ismo:DevelopmentBoard ;
+                        ismo:governedByAutoRejection ismo:Aturan_ARA_ARB_Reguler ;
+                        ismo:operatedBy ismo:BEI_IDX ;
+                        ismo:usesTradingMechanism ismo:Mekanisme_Continuous_Auction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Papan_Utama
+ismo:Papan_Utama rdf:type owl:NamedIndividual ,
+                          ismo:MainBoard ;
+                 ismo:governedByAutoRejection ismo:Aturan_ARA_ARB_Reguler ;
+                 ismo:operatedBy ismo:BEI_IDX ;
+                 ismo:usesTradingMechanism ismo:Mekanisme_Continuous_Auction .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#RightsIssue_BRIS
+ismo:RightsIssue_BRIS rdf:type owl:NamedIndividual ,
+                               ismo:RightsIssueAction ;
+                      rdfs:comment "Hak Memesan Efek Terlebih Dahulu (HMETD / rights issue) untuk penambahan modal perseroan." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#SMGR_Share
+ismo:SMGR_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasSpecialNotation ismo:Notasi_F ;
+                ismo:includedInIndex ismo:Indeks_ISSI ;
+                ismo:issuedBy ismo:PT_SMGR ;
+                ismo:listedInDES ismo:DES_Periodik_2025_II ;
+                ismo:listedOnBoard ismo:Papan_Utama ;
+                ismo:displayCode "SMGR.F" ;
+                ismo:tickerSymbol "SMGR" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Sektor_Barang_Konsumen_Primer
+ismo:Sektor_Barang_Konsumen_Primer rdf:type owl:NamedIndividual ,
+                                            ismo:IDXICSector ;
+                                   rdfs:label "Sektor Barang Konsumen Primer" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Sektor_Infrastruktur
+ismo:Sektor_Infrastruktur rdf:type owl:NamedIndividual ,
+                                   ismo:IDXICSector ;
+                          rdfs:label "Sektor Infrastruktur" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Sektor_Keuangan
+ismo:Sektor_Keuangan rdf:type owl:NamedIndividual ,
+                              ismo:IDXICSector ;
+                     rdfs:label "Sektor Keuangan" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Sektor_Perindustrian
+ismo:Sektor_Perindustrian rdf:type owl:NamedIndividual ,
+                                   ismo:IDXICSector ;
+                          rdfs:label "Sektor Perindustrian" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#StockSplit_BBCA
+ismo:StockSplit_BBCA rdf:type owl:NamedIndividual ,
+                              ismo:StockSplitAction ;
+                     rdfs:comment "Aksi pemecahan nilai nominal saham (stock split) untuk meningkatkan likuiditas perdagangan." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#TLKM_Share
+ismo:TLKM_Share rdf:type owl:NamedIndividual ,
+                         ismo:IDXListedShare ;
+                ismo:hasCorporateAction ismo:Dividen_TLKM ;
+                ismo:includedInIndex ismo:Indeks_IHSG ,
+                                     ismo:Indeks_ISSI ,
+                                     ismo:Indeks_JII ,
+                                     ismo:Indeks_LQ45 ;
+                ismo:issuedBy ismo:PT_TLKM ;
+                ismo:listedInDES ismo:DES_Periodik_2025_II ;
+                ismo:listedOnBoard ismo:Papan_Utama ;
+                ismo:displayCode "TLKM" ;
+                ismo:tickerSymbol "TLKM" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Usaha_Barang_Haram
+ismo:Usaha_Barang_Haram rdf:type owl:NamedIndividual ,
+                                 ismo:HaramOrHarmfulProductActivity ;
+                        rdfs:comment "Produksi/distribusi barang atau jasa haram dan bersifat mudarat." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Usaha_Gharar_Spekulasi
+ismo:Usaha_Gharar_Spekulasi rdf:type owl:NamedIndividual ,
+                                     ismo:UncertaintyRiskActivity ;
+                            rdfs:comment "Jual beli risiko yang mengandung unsur ketidakpastian (gharar)." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Usaha_Halal_Umum
+ismo:Usaha_Halal_Umum rdf:type owl:NamedIndividual ,
+                               ismo:PermissibleBusinessActivity ;
+                      rdfs:label "Kegiatan Usaha Sesuai Prinsip Syariah" .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Usaha_Perbankan_Konvensional
+ismo:Usaha_Perbankan_Konvensional rdf:type owl:NamedIndividual ,
+                                           ismo:InterestBasedFinancialActivity ;
+                                  rdfs:comment "Jasa keuangan berbasis bunga (riba) yang dilarang POJK No. 8/2025." .
+
+
+###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#Usaha_Perjudian
+ismo:Usaha_Perjudian rdf:type owl:NamedIndividual ,
+                              ismo:GamblingActivity ;
+                     rdfs:comment "Perjudian dan permainan tergolong judi (maisir)" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( ismo:AccelerationBoard
+                ismo:DevelopmentBoard
+                ismo:MainBoard
+                ismo:NewEconomyBoard
+                ismo:WatchlistBoard
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( ismo:BusinessActivity
+                ismo:CorporateAction
+                ismo:FinancialInstrument
+                ismo:MarketInfrastructure
+                ismo:MarketParticipant
+                ismo:MarketPriceEffect
+                ismo:RegulatoryClassification
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
