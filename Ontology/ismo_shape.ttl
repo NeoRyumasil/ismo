@@ -1,0 +1,640 @@
+@prefix ismo: <http://www.semanticweb.org/ismo/ontologies/2026/ismo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <http://www.semanticweb.org/ismo/ontologies/2026/shapes#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AccelerationBoardGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:AccelerationBoard" ;
+    sh:targetClass ismo:AccelerationBoard .
+
+shape:AutoRejectionRuleGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:AutoRejectionRule" ;
+    sh:targetClass ismo:AutoRejectionRule .
+
+shape:BankruptcyOrPKPUNotationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:BankruptcyOrPKPUNotation" ;
+    sh:targetClass ismo:BankruptcyOrPKPUNotation .
+
+shape:BusinessActivityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:BusinessActivity" ;
+    sh:targetClass ismo:BusinessActivity .
+
+shape:CapitalMarketRegulatorGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:CapitalMarketRegulator" ;
+    sh:targetClass ismo:CapitalMarketRegulator .
+
+shape:CashDividendGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:CashDividend" ;
+    sh:targetClass ismo:CashDividend .
+
+shape:ComplianceReportingNotationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ComplianceReportingNotation" ;
+    sh:targetClass ismo:ComplianceReportingNotation .
+
+shape:CompositeIndexGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:CompositeIndex" ;
+    sh:targetClass ismo:CompositeIndex .
+
+shape:ContinuousAuctionGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ContinuousAuction" ;
+    sh:targetClass ismo:ContinuousAuction .
+
+shape:ConventionalIssuerGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ConventionalIssuer" ;
+    sh:targetClass ismo:ConventionalIssuer .
+
+shape:CorporateActionGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:CorporateAction" ;
+    sh:property [ sh:class ismo:MarketPriceEffect ;
+            sh:message "[Auto] Cek relasi ismo:triggersPriceEffect pada ismo:CorporateAction." ;
+            sh:path ismo:triggersPriceEffect ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:exPriceIDR pada ismo:CorporateAction." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:exPriceIDR ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:dividendPerShareIDR pada ismo:CorporateAction." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:dividendPerShareIDR ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:exDate pada ismo:CorporateAction." ;
+            sh:path ismo:exDate ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:cumDate pada ismo:CorporateAction." ;
+            sh:path ismo:cumDate ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:paymentDate pada ismo:CorporateAction." ;
+            sh:path ismo:paymentDate ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek nilai literal ismo:cumPriceIDR pada ismo:CorporateAction." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:cumPriceIDR ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:recordingDate pada ismo:CorporateAction." ;
+            sh:path ismo:recordingDate ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:totalCashDividendIDR pada ismo:CorporateAction." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:totalCashDividendIDR ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass ismo:CorporateAction .
+
+shape:DevelopmentBoardGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:DevelopmentBoard" ;
+    sh:targetClass ismo:DevelopmentBoard .
+
+shape:DividendActionGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:DividendAction" ;
+    sh:property [ sh:message "[Auto] Cek nilai literal ismo:exPriceIDR pada ismo:DividendAction." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:exPriceIDR ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:totalCashDividendIDR pada ismo:DividendAction." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:totalCashDividendIDR ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:exDate pada ismo:DividendAction." ;
+            sh:path ismo:exDate ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:paymentDate pada ismo:DividendAction." ;
+            sh:path ismo:paymentDate ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek nilai literal ismo:cumPriceIDR pada ismo:DividendAction." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:cumPriceIDR ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:cumDate pada ismo:DividendAction." ;
+            sh:path ismo:cumDate ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:dividendPerShareIDR pada ismo:DividendAction." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:dividendPerShareIDR ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:recordingDate pada ismo:DividendAction." ;
+            sh:path ismo:recordingDate ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass ismo:DividendAction .
+
+shape:EquityIndexGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:EquityIndex" ;
+    sh:targetClass ismo:EquityIndex .
+
+shape:EquitySecurityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:EquitySecurity" ;
+    sh:property [ sh:message "[Auto] Cek relasi ismo:hasSpecialNotation pada ismo:EquitySecurity." ;
+            sh:path ismo:hasSpecialNotation ;
+            sh:severity sh:Warning ],
+        [ sh:class ismo:TradingMechanism ;
+            sh:message "[Auto] Cek relasi ismo:tradedWithMechanism pada ismo:EquitySecurity." ;
+            sh:path ismo:tradedWithMechanism ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:araPercentage pada ismo:EquitySecurity." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:araPercentage ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:listedOnBoard pada ismo:EquitySecurity." ;
+            sh:path ismo:listedOnBoard ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:arNominalLimit pada ismo:EquitySecurity." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:arNominalLimit ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:issuedBy pada ismo:EquitySecurity." ;
+            sh:path ismo:issuedBy ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:listingDate pada ismo:EquitySecurity." ;
+            sh:path ismo:listingDate ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek nilai literal ismo:arbPercentage pada ismo:EquitySecurity." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:arbPercentage ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:tickerSymbol pada ismo:EquitySecurity." ;
+            sh:path ismo:tickerSymbol ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek relasi ismo:includedInIndex pada ismo:EquitySecurity." ;
+            sh:path ismo:includedInIndex ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:referencePrice pada ismo:EquitySecurity." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:referencePrice ;
+            sh:severity sh:Warning ],
+        [ sh:class ismo:CorporateAction ;
+            sh:message "[Auto] Cek relasi ismo:hasCorporateAction pada ismo:EquitySecurity." ;
+            sh:path ismo:hasCorporateAction ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:displayCode pada ismo:EquitySecurity." ;
+            sh:path ismo:displayCode ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass ismo:EquitySecurity .
+
+shape:ExDividendPriceAdjustmentGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ExDividendPriceAdjustment" ;
+    sh:targetClass ismo:ExDividendPriceAdjustment .
+
+shape:FinancialDistressNotationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:FinancialDistressNotation" ;
+    sh:targetClass ismo:FinancialDistressNotation .
+
+shape:FinancialInstrumentGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:FinancialInstrument" ;
+    sh:property [ sh:message "[Auto] Cek nilai literal ismo:arNominalLimit pada ismo:FinancialInstrument." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:arNominalLimit ;
+            sh:severity sh:Warning ],
+        [ sh:class ismo:CorporateAction ;
+            sh:message "[Auto] Cek relasi ismo:hasCorporateAction pada ismo:FinancialInstrument." ;
+            sh:path ismo:hasCorporateAction ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:displayCode pada ismo:FinancialInstrument." ;
+            sh:path ismo:displayCode ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek relasi ismo:hasSpecialNotation pada ismo:FinancialInstrument." ;
+            sh:path ismo:hasSpecialNotation ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:listingDate pada ismo:FinancialInstrument." ;
+            sh:path ismo:listingDate ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek nilai literal ismo:arbPercentage pada ismo:FinancialInstrument." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:arbPercentage ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:issuedBy pada ismo:FinancialInstrument." ;
+            sh:path ismo:issuedBy ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:tickerSymbol pada ismo:FinancialInstrument." ;
+            sh:path ismo:tickerSymbol ;
+            sh:severity sh:Violation ],
+        [ sh:class ismo:TradingMechanism ;
+            sh:message "[Auto] Cek relasi ismo:tradedWithMechanism pada ismo:FinancialInstrument." ;
+            sh:path ismo:tradedWithMechanism ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:listedOnBoard pada ismo:FinancialInstrument." ;
+            sh:path ismo:listedOnBoard ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:includedInIndex pada ismo:FinancialInstrument." ;
+            sh:path ismo:includedInIndex ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:listedInDES pada ismo:FinancialInstrument." ;
+            sh:path ismo:listedInDES ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:referencePrice pada ismo:FinancialInstrument." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:referencePrice ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:araPercentage pada ismo:FinancialInstrument." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:araPercentage ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ismo:FinancialInstrument .
+
+shape:FullCallAuctionGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:FullCallAuction" ;
+    sh:targetClass ismo:FullCallAuction .
+
+shape:GamblingActivityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:GamblingActivity" ;
+    sh:targetClass ismo:GamblingActivity .
+
+shape:HaramOrHarmfulProductActivityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:HaramOrHarmfulProductActivity" ;
+    sh:targetClass ismo:HaramOrHarmfulProductActivity .
+
+shape:IDXICSectorGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:IDXICSector" ;
+    sh:targetClass ismo:IDXICSector .
+
+shape:IDXListedShareGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:IDXListedShare" ;
+    sh:property [ sh:message "[Auto] Cek nilai literal ismo:arbPercentage pada ismo:IDXListedShare." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:arbPercentage ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:dateTime ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:listingDate pada ismo:IDXListedShare." ;
+            sh:path ismo:listingDate ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek relasi ismo:hasSpecialNotation pada ismo:IDXListedShare." ;
+            sh:path ismo:hasSpecialNotation ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:tickerSymbol pada ismo:IDXListedShare." ;
+            sh:path ismo:tickerSymbol ;
+            sh:severity sh:Violation ],
+        [ sh:class ismo:CorporateAction ;
+            sh:message "[Auto] Cek relasi ismo:hasCorporateAction pada ismo:IDXListedShare." ;
+            sh:path ismo:hasCorporateAction ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:displayCode pada ismo:IDXListedShare." ;
+            sh:path ismo:displayCode ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek nilai literal ismo:maxPriceStepIDR pada ismo:IDXListedShare." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:maxPriceStepIDR ;
+            sh:severity sh:Warning ],
+        [ sh:class ismo:TradingMechanism ;
+            sh:message "[Auto] Cek relasi ismo:tradedWithMechanism pada ismo:IDXListedShare." ;
+            sh:path ismo:tradedWithMechanism ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:priceFractionIDR pada ismo:IDXListedShare." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:priceFractionIDR ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:issuedBy pada ismo:IDXListedShare." ;
+            sh:path ismo:issuedBy ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:arNominalLimit pada ismo:IDXListedShare." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:arNominalLimit ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:araPercentage pada ismo:IDXListedShare." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:araPercentage ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:includedInIndex pada ismo:IDXListedShare." ;
+            sh:path ismo:includedInIndex ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:referencePrice pada ismo:IDXListedShare." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:referencePrice ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:listedOnBoard pada ismo:IDXListedShare." ;
+            sh:path ismo:listedOnBoard ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek nilai literal ismo:minPriceIDR pada ismo:IDXListedShare." ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:minPriceIDR ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ismo:IDXListedShare .
+
+shape:IncidentalDESGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:IncidentalDES" ;
+    sh:targetClass ismo:IncidentalDES .
+
+shape:InterestBasedFinancialActivityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:InterestBasedFinancialActivity" ;
+    sh:targetClass ismo:InterestBasedFinancialActivity .
+
+shape:InterimCashDividendGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:InterimCashDividend" ;
+    sh:targetClass ismo:InterimCashDividend .
+
+shape:LiquidIndexGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:LiquidIndex" ;
+    sh:targetClass ismo:LiquidIndex .
+
+shape:ListedIssuerGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ListedIssuer" ;
+    sh:property [ sh:class ismo:BusinessActivity ;
+            sh:message "[Auto] Cek relasi ismo:conductsBusinessActivity pada ismo:ListedIssuer." ;
+            sh:path ismo:conductsBusinessActivity ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:interestDebtRatio pada ismo:ListedIssuer." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:interestDebtRatio ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:nonHalalRevenueRatio pada ismo:ListedIssuer." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:nonHalalRevenueRatio ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:issuerName pada ismo:ListedIssuer." ;
+            sh:path ismo:issuerName ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek relasi ismo:issuesShare pada ismo:ListedIssuer." ;
+            sh:path ismo:issuesShare ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:belongsToSector pada ismo:ListedIssuer." ;
+            sh:path ismo:belongsToSector ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ismo:ListedIssuer .
+
+shape:ListingBoardGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ListingBoard" ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:operatedBy pada ismo:ListingBoard." ;
+            sh:path ismo:operatedBy ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:governedByAutoRejection pada ismo:ListingBoard." ;
+            sh:path ismo:governedByAutoRejection ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:usesTradingMechanism pada ismo:ListingBoard." ;
+            sh:path ismo:usesTradingMechanism ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ismo:ListingBoard .
+
+shape:MainBoardGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:MainBoard" ;
+    sh:targetClass ismo:MainBoard .
+
+shape:MarketInfrastructureGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:MarketInfrastructure" ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:operatedBy pada ismo:MarketInfrastructure." ;
+            sh:path ismo:operatedBy ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:usesTradingMechanism pada ismo:MarketInfrastructure." ;
+            sh:path ismo:usesTradingMechanism ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:governedByAutoRejection pada ismo:MarketInfrastructure." ;
+            sh:path ismo:governedByAutoRejection ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ismo:MarketInfrastructure .
+
+shape:MarketParticipantGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:MarketParticipant" ;
+    sh:property [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:interestDebtRatio pada ismo:MarketParticipant." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:interestDebtRatio ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:belongsToSector pada ismo:MarketParticipant." ;
+            sh:path ismo:belongsToSector ;
+            sh:severity sh:Warning ],
+        [ sh:class ismo:BusinessActivity ;
+            sh:message "[Auto] Cek relasi ismo:conductsBusinessActivity pada ismo:MarketParticipant." ;
+            sh:path ismo:conductsBusinessActivity ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:issuesShare pada ismo:MarketParticipant." ;
+            sh:path ismo:issuesShare ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:nonHalalRevenueRatio pada ismo:MarketParticipant." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:nonHalalRevenueRatio ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:issuerName pada ismo:MarketParticipant." ;
+            sh:path ismo:issuerName ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass ismo:MarketParticipant .
+
+shape:MarketPriceEffectGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:MarketPriceEffect" ;
+    sh:targetClass ismo:MarketPriceEffect .
+
+shape:MultiVotingOrNewEconNotationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:MultiVotingOrNewEconNotation" ;
+    sh:targetClass ismo:MultiVotingOrNewEconNotation .
+
+shape:NewEconomyBoardGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:NewEconomyBoard" ;
+    sh:targetClass ismo:NewEconomyBoard .
+
+shape:PeriodicDESGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:PeriodicDES" ;
+    sh:targetClass ismo:PeriodicDES .
+
+shape:PermissibleBusinessActivityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:PermissibleBusinessActivity" ;
+    sh:targetClass ismo:PermissibleBusinessActivity .
+
+shape:ProhibitedBusinessActivityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ProhibitedBusinessActivity" ;
+    sh:targetClass ismo:ProhibitedBusinessActivity .
+
+shape:RegulatoryAgencyGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:RegulatoryAgency" ;
+    sh:targetClass ismo:RegulatoryAgency .
+
+shape:RegulatoryClassificationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:RegulatoryClassification" ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:notationMeaning pada ismo:RegulatoryClassification." ;
+            sh:path ismo:notationMeaning ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:message "[Auto] Cek nilai literal ismo:regulationRef pada ismo:RegulatoryClassification." ;
+            sh:path ismo:regulationRef ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:publishedBy pada ismo:RegulatoryClassification." ;
+            sh:path ismo:publishedBy ;
+            sh:severity sh:Warning ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:notationCode pada ismo:RegulatoryClassification." ;
+            sh:path ismo:notationCode ;
+            sh:severity sh:Violation ],
+        [ sh:message "[Auto] Cek relasi ismo:screenedUnderRule pada ismo:RegulatoryClassification." ;
+            sh:path ismo:screenedUnderRule ;
+            sh:severity sh:Warning ],
+        [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:maxNonHalalRatioThreshold pada ismo:RegulatoryClassification." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:maxNonHalalRatioThreshold ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:maxDebtRatioThreshold pada ismo:RegulatoryClassification." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:maxDebtRatioThreshold ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass ismo:RegulatoryClassification .
+
+shape:RegulatorySanctionNotationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:RegulatorySanctionNotation" ;
+    sh:targetClass ismo:RegulatorySanctionNotation .
+
+shape:RightsIssueActionGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:RightsIssueAction" ;
+    sh:targetClass ismo:RightsIssueAction .
+
+shape:ShareHoldingGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ShareHolding" ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:message "[Auto] Cek nilai literal ismo:purchaseDate pada ismo:ShareHolding." ;
+            sh:path ismo:purchaseDate ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:forShare pada ismo:ShareHolding." ;
+            sh:path ismo:forShare ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ismo:ShareHolding .
+
+shape:ShariaCompliantShareGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ShariaCompliantShare" ;
+    sh:targetClass ismo:ShariaCompliantShare .
+
+shape:ShariaIndexGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ShariaIndex" ;
+    sh:targetClass ismo:ShariaIndex .
+
+shape:ShariaIssuerGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ShariaIssuer" ;
+    sh:targetClass ismo:ShariaIssuer .
+
+shape:ShariaScreeningRuleGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ShariaScreeningRule" ;
+    sh:property [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:maxDebtRatioThreshold pada ismo:ShariaScreeningRule." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:maxDebtRatioThreshold ;
+            sh:severity sh:Violation ],
+        [ sh:maxCount 1 ;
+            sh:maxInclusive 1.0 ;
+            sh:message "[Auto] Cek nilai literal ismo:maxNonHalalRatioThreshold pada ismo:ShariaScreeningRule." ;
+            sh:minInclusive 0.0 ;
+            sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ;
+            sh:path ismo:maxNonHalalRatioThreshold ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass ismo:ShariaScreeningRule .
+
+shape:ShariaSecuritiesListGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:ShariaSecuritiesList" ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "[Auto] Cek relasi ismo:publishedBy pada ismo:ShariaSecuritiesList." ;
+            sh:path ismo:publishedBy ;
+            sh:severity sh:Warning ],
+        [ sh:message "[Auto] Cek relasi ismo:screenedUnderRule pada ismo:ShariaSecuritiesList." ;
+            sh:path ismo:screenedUnderRule ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass ismo:ShariaSecuritiesList .
+
+shape:SpecialMonitoringNotationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:SpecialMonitoringNotation" ;
+    sh:targetClass ismo:SpecialMonitoringNotation .
+
+shape:SpecialNotationGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:SpecialNotation" ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:notationCode pada ismo:SpecialNotation." ;
+            sh:path ismo:notationCode ;
+            sh:severity sh:Violation ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:message "[Auto] Cek nilai literal ismo:notationMeaning pada ismo:SpecialNotation." ;
+            sh:path ismo:notationMeaning ;
+            sh:severity sh:Violation ] ;
+    sh:targetClass ismo:SpecialNotation .
+
+shape:StockExchangeGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:StockExchange" ;
+    sh:targetClass ismo:StockExchange .
+
+shape:StockSplitActionGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:StockSplitAction" ;
+    sh:targetClass ismo:StockSplitAction .
+
+shape:TradingMechanismGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:TradingMechanism" ;
+    sh:targetClass ismo:TradingMechanism .
+
+shape:UncertaintyRiskActivityGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:UncertaintyRiskActivity" ;
+    sh:targetClass ismo:UncertaintyRiskActivity .
+
+shape:WatchlistBoardGeneratedShape a sh:NodeShape ;
+    rdfs:label "Auto-generated shape for ismo:WatchlistBoard" ;
+    sh:targetClass ismo:WatchlistBoard .
+

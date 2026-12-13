@@ -1,0 +1,834 @@
+{
+  "generated_at": "2026-12-13T19:16:45",
+  "total_emiten": 23,
+  "emiten": [
+    {
+      "ticker": "BBRI",
+      "issuer": {
+        "uri": "ismo:PT_BBRI",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Bank Rakyat Indonesia (Persero) Tbk",
+        "belongsToSector": "ismo:Sektor_Keuangan",
+        "conductsBusinessActivity": "ismo:Usaha_Perbankan_Konvensional",
+        "issuesShare": "ismo:BBRI_Share",
+        "mainBusinessSummary": "Jasa Perbankan"
+      },
+      "share": {
+        "uri": "ismo:BBRI_Share",
+        "tickerSymbol": "BBRI",
+        "displayCode": "BBRI",
+        "issuedBy": "ismo:PT_BBRI",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2003-11-10T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_BBRI_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_BBRI_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-04-20T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-05-08T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Bank Rakyat Indonesia (Persero) Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "BBCA",
+      "issuer": {
+        "uri": "ismo:PT_BBCA",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Bank Central Asia Tbk.",
+        "belongsToSector": "ismo:Sektor_Keuangan",
+        "conductsBusinessActivity": "ismo:Usaha_Perbankan_Konvensional",
+        "issuesShare": "ismo:BBCA_Share",
+        "mainBusinessSummary": "Jasa Perbankan"
+      },
+      "share": {
+        "uri": "ismo:BBCA_Share",
+        "tickerSymbol": "BBCA",
+        "displayCode": "BBCA",
+        "issuedBy": "ismo:PT_BBCA",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2000-05-31T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_BBCA_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_BBCA_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-11-27T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-12-16T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Bank Central Asia Tbk."
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "BMRI",
+      "issuer": {
+        "uri": "ismo:PT_BMRI",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Bank Mandiri (Persero) Tbk",
+        "belongsToSector": "ismo:Sektor_Keuangan",
+        "conductsBusinessActivity": "ismo:Usaha_Perbankan_Konvensional",
+        "issuesShare": "ismo:BMRI_Share",
+        "mainBusinessSummary": "Jasa Keuangan - Perbankan"
+      },
+      "share": {
+        "uri": "ismo:BMRI_Share",
+        "tickerSymbol": "BMRI",
+        "displayCode": "BMRI",
+        "issuedBy": "ismo:PT_BMRI",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2003-07-14T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_BMRI_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_BMRI_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-09-15T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-10-02T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Bank Mandiri (Persero) Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "BRIS",
+      "issuer": {
+        "uri": "ismo:PT_BRIS",
+        "rdf_type": "ismo:ShariaIssuer",
+        "issuerName": "PT Bank Syariah Indonesia (Persero) Tbk",
+        "belongsToSector": "ismo:Sektor_Keuangan",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:BRIS_Share",
+        "mainBusinessSummary": "Perbankan Syariah"
+      },
+      "share": {
+        "uri": "ismo:BRIS_Share",
+        "tickerSymbol": "BRIS",
+        "displayCode": "BRIS",
+        "issuedBy": "ismo:PT_BRIS",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2016-11-17T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_BRIS_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_BRIS_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-05-13T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-06-05T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Bank Syariah Indonesia (Persero) Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "BTPS",
+      "issuer": {
+        "uri": "ismo:PT_BTPS",
+        "rdf_type": "ismo:ShariaIssuer",
+        "issuerName": "PT Bank BTPN Syariah Tbk.",
+        "belongsToSector": "ismo:Sektor_Keuangan",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:BTPS_Share",
+        "mainBusinessSummary": "Perbankan Syariah"
+      },
+      "share": {
+        "uri": "ismo:BTPS_Share",
+        "tickerSymbol": "BTPS",
+        "displayCode": "BTPS",
+        "issuedBy": "ismo:PT_BTPS",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2018-05-08T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_BTPS_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_BTPS_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-04-24T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-05-19T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Bank BTPN Syariah Tbk."
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "BANK",
+      "issuer": {
+        "uri": "ismo:PT_BANK",
+        "rdf_type": "ismo:ShariaIssuer",
+        "issuerName": "PT Bank Aladin Syariah Tbk",
+        "belongsToSector": "ismo:Sektor_Keuangan",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:BANK_Share",
+        "mainBusinessSummary": "Perbankan"
+      },
+      "share": {
+        "uri": "ismo:BANK_Share",
+        "tickerSymbol": "BANK",
+        "displayCode": "BANK",
+        "issuedBy": "ismo:PT_BANK",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2021-02-01T00:00:00",
+        "hasCorporateAction": []
+      },
+      "corporate_actions": {
+        "dividends": [],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "TLKM",
+      "issuer": {
+        "uri": "ismo:PT_TLKM",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Telkom Indonesia (Persero) Tbk",
+        "belongsToSector": "ismo:Sektor_Infrastruktur",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:TLKM_Share",
+        "mainBusinessSummary": "Penyelenggara Jaringan dan Jasa Telekom"
+      },
+      "share": {
+        "uri": "ismo:TLKM_Share",
+        "tickerSymbol": "TLKM",
+        "displayCode": "TLKM",
+        "issuedBy": "ismo:PT_TLKM",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2015-06-24T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_TLKM_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_TLKM_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-06-17T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-07-10T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Telkom Indonesia (Persero) Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "ASII",
+      "issuer": {
+        "uri": "ismo:PT_ASII",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "Astra International Tbk",
+        "belongsToSector": "ismo:Sektor_Perindustrian",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:ASII_Share",
+        "mainBusinessSummary": "Perdagangan Otomotif"
+      },
+      "share": {
+        "uri": "ismo:ASII_Share",
+        "tickerSymbol": "ASII",
+        "displayCode": "ASII",
+        "issuedBy": "ismo:PT_ASII",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "1990-04-04T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_ASII_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_ASII_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-10-12T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-10-30T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "Astra International Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "ICBP",
+      "issuer": {
+        "uri": "ismo:PT_ICBP",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "Indofood CBP Sukses Makmur Tbk",
+        "belongsToSector": "ismo:Sektor_Barang_Konsumen_Primer",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:ICBP_Share",
+        "mainBusinessSummary": "Industri produk makanan bermerek"
+      },
+      "share": {
+        "uri": "ismo:ICBP_Share",
+        "tickerSymbol": "ICBP",
+        "displayCode": "ICBP",
+        "issuedBy": "ismo:PT_ICBP",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2010-10-07T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_ICBP_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_ICBP_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-07-06T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-07-28T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "Indofood CBP Sukses Makmur Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "SMGR",
+      "issuer": {
+        "uri": "ismo:PT_SMGR",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "Semen Indonesia (Persero) Tbk",
+        "belongsToSector": "ismo:Sektor_Barang_Baku",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:SMGR_Share",
+        "mainBusinessSummary": "Produsen Semen"
+      },
+      "share": {
+        "uri": "ismo:SMGR_Share",
+        "tickerSymbol": "SMGR",
+        "displayCode": "SMGR",
+        "issuedBy": "ismo:PT_SMGR",
+        "listedOnBoard": "Papan_Utama",
+        "listingDate": "2017-06-21T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_SMGR_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_SMGR_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-05-20T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-06-11T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "Semen Indonesia (Persero) Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "ACST",
+      "issuer": {
+        "uri": "ismo:PT_ACST",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Acset Indonusa Tbk.",
+        "belongsToSector": "ismo:Sektor_Infrastruktur",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:ACST_Share",
+        "mainBusinessSummary": "Jasa Konstruksi untuk bangunan komersial dan infrastruktur"
+      },
+      "share": {
+        "uri": "ismo:ACST_Share",
+        "tickerSymbol": "ACST",
+        "displayCode": "ACST",
+        "issuedBy": "ismo:PT_ACST",
+        "listedOnBoard": "Papan_Pemantauan_Khusus",
+        "listingDate": "2013-06-24T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_ACST_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_ACST_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2019-04-22T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2019-04-29T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Acset Indonusa Tbk."
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "LAPD",
+      "issuer": {
+        "uri": "ismo:PT_LAPD",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT JSI Sinergi Internasional Tbk",
+        "belongsToSector": "ismo:Sektor_Barang_Konsumen_Primer",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:LAPD_Share",
+        "mainBusinessSummary": "Consumer Goods Retailing"
+      },
+      "share": {
+        "uri": "ismo:LAPD_Share",
+        "tickerSymbol": "LAPD",
+        "displayCode": "LAPD",
+        "issuedBy": "ismo:PT_LAPD",
+        "listedOnBoard": "Papan_Pemantauan_Khusus",
+        "listingDate": "2001-07-17T00:00:00",
+        "hasCorporateAction": []
+      },
+      "corporate_actions": {
+        "dividends": [],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "MTPS",
+      "issuer": {
+        "uri": "ismo:PT_MTPS",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Meta Epsi Tbk.",
+        "belongsToSector": "ismo:Sektor_Infrastruktur",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:MTPS_Share",
+        "mainBusinessSummary": "Bergerak dalam bidang usaha rekayasa, pengadaan dan konstruksi (EPC)"
+      },
+      "share": {
+        "uri": "ismo:MTPS_Share",
+        "tickerSymbol": "MTPS",
+        "displayCode": "MTPS",
+        "issuedBy": "ismo:PT_MTPS",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2019-04-10T00:00:00",
+        "hasCorporateAction": []
+      },
+      "corporate_actions": {
+        "dividends": [],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "ARTI",
+      "issuer": {
+        "uri": "ismo:PT_ARTI",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "Ratu Prabu Energi Tbk",
+        "belongsToSector": "ismo:Sektor_Energi",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:ARTI_Share",
+        "mainBusinessSummary": "Crude Petroleum and Natural Gas Prod."
+      },
+      "share": {
+        "uri": "ismo:ARTI_Share",
+        "tickerSymbol": "ARTI",
+        "displayCode": "ARTI",
+        "issuedBy": "ismo:PT_ARTI",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2003-04-30T00:00:00",
+        "hasCorporateAction": []
+      },
+      "corporate_actions": {
+        "dividends": [],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "ADHI",
+      "issuer": {
+        "uri": "ismo:PT_ADHI",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Adhi Karya (Persero) Tbk.",
+        "belongsToSector": "ismo:Sektor_Infrastruktur",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:ADHI_Share",
+        "mainBusinessSummary": "Konstruksi"
+      },
+      "share": {
+        "uri": "ismo:ADHI_Share",
+        "tickerSymbol": "ADHI",
+        "displayCode": "ADHI",
+        "issuedBy": "ismo:PT_ADHI",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2013-03-18T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_ADHI_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_ADHI_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2020-06-12T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2020-07-08T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Adhi Karya (Persero) Tbk."
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "DIGI",
+      "issuer": {
+        "uri": "ismo:PT_DIGI",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Arkadia Digital Media Tbk",
+        "belongsToSector": "ismo:Sektor_Barang_Konsumen_Non_Primer",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:DIGI_Share",
+        "mainBusinessSummary": "Portal Web dan Konten Multimedia Melalui Entitas Anak"
+      },
+      "share": {
+        "uri": "ismo:DIGI_Share",
+        "tickerSymbol": "DIGI",
+        "displayCode": "DIGI",
+        "issuedBy": "ismo:PT_DIGI",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2018-09-18T00:00:00",
+        "hasCorporateAction": []
+      },
+      "corporate_actions": {
+        "dividends": [],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "GOTO",
+      "issuer": {
+        "uri": "ismo:PT_GOTO",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT GoTo Gojek Tokopedia Tbk",
+        "belongsToSector": "ismo:Sektor_Teknologi",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:GOTO_Share",
+        "mainBusinessSummary": "Perusahaan Induk dan Penyedia platform digital yang mengintegrasikan on-demand services, e-commerce dan produk digital, serta financial technology services secara langsung maupun tidak langsung melalui entitas-entitas di dalam Perusahaan"
+      },
+      "share": {
+        "uri": "ismo:GOTO_Share",
+        "tickerSymbol": "GOTO",
+        "displayCode": "GOTO",
+        "issuedBy": "ismo:PT_GOTO",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2022-04-11T00:00:00",
+        "hasCorporateAction": []
+      },
+      "corporate_actions": {
+        "dividends": [],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "HITS",
+      "issuer": {
+        "uri": "ismo:PT_HITS",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "Humpuss Intermoda Transportasi Tbk",
+        "belongsToSector": "ismo:Sektor_Energi",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:HITS_Share",
+        "mainBusinessSummary": "Jasa Pelayaran Ang Laut"
+      },
+      "share": {
+        "uri": "ismo:HITS_Share",
+        "tickerSymbol": "HITS",
+        "displayCode": "HITS",
+        "issuedBy": "ismo:PT_HITS",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "1997-12-15T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_HITS_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_HITS_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2019-04-12T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2019-05-03T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "Humpuss Intermoda Transportasi Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "INAF",
+      "issuer": {
+        "uri": "ismo:PT_INAF",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "Indofarma Tbk.",
+        "belongsToSector": "ismo:Sektor_Kesehatan",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:INAF_Share",
+        "mainBusinessSummary": "Industri Farmasi dan Kesehatan"
+      },
+      "share": {
+        "uri": "ismo:INAF_Share",
+        "tickerSymbol": "INAF",
+        "displayCode": "INAF",
+        "issuedBy": "ismo:PT_INAF",
+        "listedOnBoard": "Papan_Pemantauan_Khusus",
+        "listingDate": "2001-04-17T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_INAF_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_INAF_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2013-05-02T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2013-05-22T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "Indofarma Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "SCNP",
+      "issuer": {
+        "uri": "ismo:PT_SCNP",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Selaras Citra Nusantara Perkasa Tbk",
+        "belongsToSector": "ismo:Sektor_Barang_Konsumen_Non_Primer",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:SCNP_Share",
+        "mainBusinessSummary": "Industri Peralatan Elektronik Rumah Tangga"
+      },
+      "share": {
+        "uri": "ismo:SCNP_Share",
+        "tickerSymbol": "SCNP",
+        "displayCode": "SCNP",
+        "issuedBy": "ismo:PT_SCNP",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2020-09-07T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_SCNP_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_SCNP_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2026-06-18T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2026-07-03T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Selaras Citra Nusantara Perkasa Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "TAYS",
+      "issuer": {
+        "uri": "ismo:PT_TAYS",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Jaya Swarasa Agung Tbk",
+        "belongsToSector": "ismo:Sektor_Barang_Konsumen_Primer",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:TAYS_Share",
+        "mainBusinessSummary": "Industri Makanan Ringan"
+      },
+      "share": {
+        "uri": "ismo:TAYS_Share",
+        "tickerSymbol": "TAYS",
+        "displayCode": "TAYS",
+        "issuedBy": "ismo:PT_TAYS",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2021-12-06T00:00:00",
+        "hasCorporateAction": []
+      },
+      "corporate_actions": {
+        "dividends": [],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "TRAM",
+      "issuer": {
+        "uri": "ismo:PT_TRAM",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "Trada Alam Minera Tbk.",
+        "belongsToSector": "ismo:Sektor_Energi",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:TRAM_Share",
+        "mainBusinessSummary": "Pelayaran dan Pertambangan"
+      },
+      "share": {
+        "uri": "ismo:TRAM_Share",
+        "tickerSymbol": "TRAM",
+        "displayCode": "TRAM",
+        "issuedBy": "ismo:PT_TRAM",
+        "listedOnBoard": "Papan_Pengembangan",
+        "listingDate": "2008-09-10T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_TRAM_1",
+          "ismo:Dividen_TRAM_2"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_TRAM_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2009-05-14T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2009-06-03T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "Trada Maritime Tbk"
+          },
+          {
+            "uri": "ismo:Dividen_TRAM_2",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2011-06-07T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2011-06-24T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "Trada Maritime Tbk"
+          }
+        ],
+        "other_actions": []
+      }
+    },
+    {
+      "ticker": "WSBP",
+      "issuer": {
+        "uri": "ismo:PT_WSBP",
+        "rdf_type": "ismo:ConventionalIssuer",
+        "issuerName": "PT Waskita Beton Precast Tbk.",
+        "belongsToSector": "ismo:Sektor_Barang_Baku",
+        "conductsBusinessActivity": "ismo:Usaha_Halal_Umum",
+        "issuesShare": "ismo:WSBP_Share",
+        "mainBusinessSummary": "Industri manufaktur beton precast dan ready mix"
+      },
+      "share": {
+        "uri": "ismo:WSBP_Share",
+        "tickerSymbol": "WSBP",
+        "displayCode": "WSBP",
+        "issuedBy": "ismo:PT_WSBP",
+        "listedOnBoard": "Papan_Pemantauan_Khusus",
+        "listingDate": "2016-09-20T00:00:00",
+        "hasCorporateAction": [
+          "ismo:Dividen_WSBP_1"
+        ]
+      },
+      "corporate_actions": {
+        "dividends": [
+          {
+            "uri": "ismo:Dividen_WSBP_1",
+            "rdf_type": "ismo:CashDividend",
+            "triggersPriceEffect": "ismo:Efek_Penyesuaian_ExDividend",
+            "cumDate": "2020-05-20T00:00:00",
+            "exDate": null,
+            "recordingDate": null,
+            "paymentDate": "2020-06-12T00:00:00",
+            "dividendPerShareIDR": null,
+            "totalCashDividendIDR": null,
+            "note": "PT Waskita Beton Precast Tbk."
+          }
+        ],
+        "other_actions": []
+      }
+    }
+  ]
+}

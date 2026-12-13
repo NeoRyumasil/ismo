@@ -9,7 +9,8 @@ import time
 from pathlib import Path
 from typing import Any, List, Optional
 
-from rdflib import Graph, Namespace
+from rdflib import Graph, Namespace, URIRef
+from rdflib.namespace import OWL, RDF
 import owlready2
 import owlready2.reasoning
 from owlready2 import (
@@ -19,9 +20,12 @@ from owlready2 import (
     sync_reasoner_pellet,
 )
 
-# Namepace & Path
-ISMO_URI = "http://www.semanticweb.org/ismo/ontologies/2026/ismo#"
+# Namespace & Path
+ONTO_IRI_STR = "http://www.semanticweb.org/ismo/ontologies/2026/ismo"
+ONTO_IRI = URIRef(ONTO_IRI_STR)
+ISMO_URI = f"{ONTO_IRI_STR}#"
 ISMO = Namespace(ISMO_URI)
+SWRLA = Namespace("http://swrl.stanford.edu/ontologies/3.3/swrla.owl#")
 
 FIBO_PREFIXES = {
     "fibo-be-le-cb": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/",
@@ -36,9 +40,15 @@ FIBO_PREFIXES = {
     "fibo-sec-sec-lst": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/",
 }
 
+INTERNAL_PREFIXES = (
+    "owlready_ontology",
+    "http://inferrences",
+    "http://anonymous",
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-# Ram
+# RAM default JVM (MB)
 owlready2.reasoning.JAVA_MEMORY = 4096
 
 
@@ -50,6 +60,14 @@ def as_list(val: Any) -> List[Any]:
     return val if isinstance(val, list) else [val]
 
 
+def get_entity(onto: Any, local_name: str) -> Any:
+    """Ambil entitas (class/individual) dengan fallback IRI penuh."""
+    ent = onto[local_name]
+    if ent is not None:
+        return ent
+    return default_world.search_one(iri=f"{ISMO_URI}{local_name}")
+
+
 def find_input_ontology(explicit_path: Optional[str]) -> Path:
     if explicit_path:
         p = Path(explicit_path).resolve()
@@ -58,7 +76,8 @@ def find_input_ontology(explicit_path: Optional[str]) -> Path:
         return p
 
     candidates = [
-        PROJECT_ROOT / "Ontology" / "ismo.ttl"
+        PROJECT_ROOT / "Ontology" / "ismo.ttl",
+        PROJECT_ROOT / "Ontology" / "ismo_populated.ttl",
     ]
     for c in candidates:
         if c.exists():
@@ -103,12 +122,15 @@ def run_pellet_explain(java_exe: str, owl_path: Path) -> None:
     if proc.stderr.strip():
         print(proc.stderr.strip())
 
+
 # Reasoner
 def run_pure_reasoner(
     java_exe: str,
     input_path: Path,
     output_ttl_path: Path,
     debug_level: int,
+    infer_prop_values: bool = True,
+    infer_data_prop_values: bool = True,
 ) -> bool:
     with tempfile.TemporaryDirectory() as tmpdir:
         temp_owl = Path(tmpdir) / "ismo_raw.owl"
@@ -121,8 +143,8 @@ def run_pure_reasoner(
         try:
             with onto:
                 sync_reasoner_pellet(
-                    infer_property_values=True,
-                    infer_data_property_values=True,
+                    infer_property_values=infer_prop_values,
+                    infer_data_property_values=infer_data_prop_values,
                     debug=debug_level,
                 )
         except OwlReadyInconsistentOntologyError as exc:
@@ -152,7 +174,7 @@ def run_pure_reasoner(
             "HighRiskWatchlistShare",
             "DividendEligibleHolding",
         ]:
-            cls = onto[cls_name]
+            cls = get_entity(onto, cls_name)
             if cls is None:
                 continue
             items = sorted(i.name for i in cls.instances())
@@ -169,7 +191,7 @@ def run_pure_reasoner(
             "LAPD_Share",
             "JMAS_Share",
         ]:
-            s = onto[share_name]
+            s = get_entity(onto, share_name)
             if not s:
                 continue
             boards = [b.name for b in as_list(getattr(s, "listedOnBoard", None))]
@@ -188,14 +210,22 @@ def run_pure_reasoner(
             )
 
         g_out = Graph()
+        g_out.bind("", ISMO)
         g_out.bind("ismo", ISMO)
+        g_out.bind("swrla", SWRLA)
         for pfx, uri in FIBO_PREFIXES.items():
             g_out.bind(pfx, Namespace(uri))
 
         for s, p, o in default_world.as_rdflib_graph():
-            if "owlready_ontology" in str(s) or "owlready_ontology" in str(p):
+            s_str, p_str, o_str = str(s), str(p), str(o)
+            if any(bad in s_str or bad in p_str or bad in o_str for bad in INTERNAL_PREFIXES):
+                continue
+            if p == RDF.type and o == OWL.Ontology:
                 continue
             g_out.add((s, p, o))
+
+        # Pastikan hanya ada satu deklarasi Ontology IRI resmi
+        g_out.add((ONTO_IRI, RDF.type, OWL.Ontology))
 
         output_ttl_path.parent.mkdir(parents=True, exist_ok=True)
         g_out.serialize(destination=str(output_ttl_path), format="turtle")
@@ -208,7 +238,12 @@ def main() -> None:
     parser.add_argument("--input", default=None, help="Path file ontologi input (.ttl)")
     parser.add_argument("--output", default=None, help="Path file output graf terinferensi (.ttl)")
     parser.add_argument("--debug", type=int, default=1, choices=[0, 1, 2], help="Level debug Pellet")
+    parser.add_argument("--memory", type=int, default=4096, help="Alokasi RAM JVM dalam MB (default: 4096)")
+    parser.add_argument("--no-prop-values", action="store_true", help="Nonaktifkan infer_property_values (lebih cepat)")
+    parser.add_argument("--no-data-prop-values", action="store_true", help="Nonaktifkan infer_data_property_values")
     args = parser.parse_args()
+
+    owlready2.reasoning.JAVA_MEMORY = args.memory
 
     java_exe = check_java_available()
     input_path = find_input_ontology(args.input)
@@ -217,7 +252,14 @@ def main() -> None:
     print(f"Input  : {input_path}")
     print(f"Output : {output_path}\n")
 
-    ok = run_pure_reasoner(java_exe, input_path, output_path, debug_level=args.debug)
+    ok = run_pure_reasoner(
+        java_exe,
+        input_path,
+        output_path,
+        debug_level=args.debug,
+        infer_prop_values=not args.no_prop_values,
+        infer_data_prop_values=not args.no_data_prop_values,
+    )
     sys.exit(0 if ok else 1)
 
 

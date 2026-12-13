@@ -1,0 +1,361 @@
+{
+  "notasi_khusus": {
+    "url": "https://www.idx.co.id/id/perusahaan-tercatat/notasi-khusus/",
+    "title": "Notasi Khusus",
+    "table_rows": [
+      [
+        "B",
+        "Adanya permohonan Pernyataan Pailit, permohonan pembatalan perdamaian, atau dalam kondisi pailit"
+      ],
+      [
+        "M",
+        "Adanya permohonan Penundaan Kewajiban Pembayaran Utang (PKPU)"
+      ],
+      [
+        "L",
+        "Perusahaan Tercatat belum menyampaikan laporan keuangan"
+      ],
+      [
+        "C",
+        "Kejadian perkara hukum terhadap Perusahaan Tercatat, Anak Perusahaan Tercatat dan/atau anggota Direksi dan anggota Dewan Komisaris Perusahaan Tercatat yang berdampak Material"
+      ],
+      [
+        "Q",
+        "Pembatasan kegiatan usaha Perusahaan Tercatat dan/atau anak Perusahaan Tercatat oleh regulator"
+      ],
+      [
+        "Y",
+        "Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+      ],
+      [
+        "F",
+        "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran ringan"
+      ],
+      [
+        "G",
+        "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran sedang"
+      ],
+      [
+        "V",
+        "Sanksi administratif dan/atau perintah tertulis dari Otoritas Jasa Keuangan yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori pelanggaran berat"
+      ],
+      [
+        "N",
+        "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tidak tercatat di Papan Ekonomi Baru"
+      ],
+      [
+        "K",
+        "Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru"
+      ],
+      [
+        "I",
+        "Perusahaan Tercatat yang tidak menerapkan Saham Dengan Hak Suara Multipel dan tercatat di Papan Ekonomi Baru"
+      ],
+      [
+        "X",
+        "Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "P",
+        "Tidak memenuhi ketentuan Saham Free Float untuk tetap tercatat di Bursa"
+      ],
+      [
+        "LAPD.X",
+        "PT JSI Sinergi Internasional Tbk",
+        "X",
+        "X : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "INAF.X",
+        "Indofarma Tbk.",
+        "X",
+        "X : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "SCNP.F",
+        "PT Selaras Citra Nusantara Perkasa Tbk",
+        "F",
+        "F : Sanksi Administratif dan/atau Perintah Tertulis dari OJK yang dikenakan terhadap Perusahaan Tercatat karena pelanggaran peraturan di bidang Pasar Modal dengan kategori Pelanggaran Ringan"
+      ],
+      [
+        "WSBP.X",
+        "PT Waskita Beton Precast Tbk.",
+        "X",
+        "X : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "ADHI.M",
+        "PT Adhi Karya (Persero) Tbk.",
+        "M",
+        "M : Adanya permohonan Penundaan Kewajiban Pembayaran Utang (PKPU)"
+      ],
+      [
+        "TRAM.LY",
+        "Trada Alam Minera Tbk.",
+        "L,Y",
+        "L : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2020 Tahunan\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+      ],
+      [
+        "GOTO.N",
+        "PT GoTo Gojek Tokopedia Tbk",
+        "N",
+        "N : Perusahaan Tercatat yang menerapkan Saham Dengan Hak Suara Multipel dan tidak tercatat di Papan Ekonomi Baru"
+      ],
+      [
+        "TAYS.MLY",
+        "PT Jaya Swarasa Agung Tbk",
+        "M,L,Y",
+        "M : Adanya permohonan Penundaan Kewajiban Pembayaran Utang (PKPU)\nL : Perusahaan Tercatat terakhir menyampaikan laporan keuangan 2025 Kuartal III\nY : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+      ],
+      [
+        "DIGI.X",
+        "PT Arkadia Digital Media Tbk",
+        "X",
+        "X : Perusahaan Tercatat dicatatkan di Papan Pemantauan Khusus"
+      ],
+      [
+        "HITS.Y",
+        "Humpuss Intermoda Transportasi Tbk",
+        "Y",
+        "Y : Perusahaan Tercatat yang belum menyelenggarakan Rapat Umum Pemegang Saham Tahunan (RUPST) sampai dengan 6 (enam) bulan setelah tahun buku berakhir"
+      ]
+    ]
+  },
+  "daftar_saham": {
+    "url": "https://www.idx.co.id/id/data-pasar/data-saham/daftar-saham/",
+    "title": "Daftar Saham",
+    "table_rows": [
+      [
+        "AALI",
+        "Astra Agro Lestari Tbk.",
+        "09 Des 1997",
+        "1.924.688.333",
+        "UTAMA"
+      ],
+      [
+        "ABBA",
+        "Mahaka Media Tbk.",
+        "03 Apr 2002",
+        "3.935.892.857",
+        "PEMANTAUAN KHUSUS"
+      ],
+      [
+        "ABDA",
+        "Asuransi Bina Dana Arta Tbk.",
+        "06 Jul 1989",
+        "620.806.680",
+        "PENGEMBANGAN"
+      ],
+      [
+        "ABMM",
+        "ABM Investama Tbk.",
+        "06 Des 2011",
+        "2.753.165.000",
+        "UTAMA"
+      ],
+      [
+        "ACES",
+        "Aspirasi Hidup Indonesia Tbk.",
+        "06 Nov 2007",
+        "17.120.389.700",
+        "UTAMA"
+      ],
+      [
+        "ACST",
+        "Acset Indonusa Tbk.",
+        "24 Jun 2013",
+        "17.675.160.000",
+        "PEMANTAUAN KHUSUS"
+      ],
+      [
+        "ADES",
+        "Akasha Wira International Tbk.",
+        "13 Jun 1994",
+        "589.896.800",
+        "UTAMA"
+      ],
+      [
+        "IMPC",
+        "Impack Pratama Industri Tbk.",
+        "17 Des 2014",
+        "54.907.000.000",
+        "UTAMA"
+      ],
+      [
+        "INAF",
+        "Indofarma Tbk.",
+        "17 Apr 2001",
+        "3.099.267.500",
+        "PEMANTAUAN KHUSUS"
+      ],
+      [
+        "INAI",
+        "Indal Aluminium Industry Tbk.",
+        "05 Des 1994",
+        "633.600.000",
+        "PENGEMBANGAN"
+      ]
+    ]
+  },
+  "ringkasan_saham": {
+    "url": "https://www.idx.co.id/id/data-pasar/ringkasan-perdagangan/ringkasan-saham/",
+    "title": "Ringkasan Saham",
+    "table_rows": [
+      [
+        "AADI",
+        "9.325",
+        "9.100",
+        "9.125",
+        "225",
+        "10.327.400",
+        "94.949.057.500",
+        "9.028"
+      ],
+      [
+        "AALI",
+        "9.425",
+        "9.225",
+        "9.300",
+        "100",
+        "745.900",
+        "6.918.817.500",
+        "689"
+      ],
+      [
+        "ABBA",
+        "0",
+        "0",
+        "30",
+        "= 0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "ABDA",
+        "4.740",
+        "4.740",
+        "4.740",
+        "= 0",
+        "200",
+        "948.000",
+        "1"
+      ],
+      [
+        "ABMM",
+        "2.850",
+        "2.790",
+        "2.830",
+        "10",
+        "418.100",
+        "1.177.766.000",
+        "277"
+      ],
+      [
+        "ACES",
+        "360",
+        "350",
+        "356",
+        "2",
+        "8.908.300",
+        "3.164.573.200",
+        "1.249"
+      ],
+      [
+        "ACRO",
+        "45",
+        "44",
+        "45",
+        "= 0",
+        "1.167.800",
+        "51.896.700",
+        "123"
+      ],
+      [
+        "ACST",
+        "71",
+        "70",
+        "70",
+        "1",
+        "1.407.600",
+        "98.551.300",
+        "32"
+      ],
+      [
+        "ADCP",
+        "0",
+        "0",
+        "50",
+        "= 0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "ADES",
+        "28.750",
+        "28.325",
+        "28.700",
+        "50",
+        "8.900",
+        "253.117.500",
+        "32"
+      ]
+    ]
+  },
+  "indeks_saham": {
+    "url": "https://www.idx.co.id/id/data-pasar/data-saham/indeks-saham/",
+    "title": "Indeks Saham",
+    "table_rows": [
+      [
+        "2026",
+        "Evaluasi Insidental",
+        "LQ45",
+        "980 KB",
+        ""
+      ],
+      [
+        "2026",
+        "Penyesuaian Konstituen atas Perhitungan Indeks",
+        "LQ45",
+        "1.139 KB",
+        ""
+      ],
+      [
+        "2026",
+        "2 November 2026-29 Januari 2027 (Evaluasi Mayor)",
+        "LQ45",
+        "4.800 KB",
+        ""
+      ],
+      [
+        "2026",
+        "3 Agustus 2026 - 30 Oktober 2026 (Evaluasi Mayor)",
+        "LQ45",
+        "896,8 KB",
+        ""
+      ],
+      [
+        "2026",
+        "4 Mei 2026 - 31 Juli 2026 (Evaluasi Mayor)",
+        "LQ45",
+        "882,7 KB",
+        ""
+      ],
+      [
+        "2026",
+        "2 Februari 2026 - 30 April 2026 (Evaluasi Mayor)",
+        "LQ45",
+        "1.870 KB",
+        ""
+      ],
+      [
+        "2026",
+        "2 Februari 2026 - 30 April 2026 (Evaluasi Mayor)",
+        "LQ45",
+        "828,9 KB",
+        ""
+      ]
+    ]
+  }
+}
