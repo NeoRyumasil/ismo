@@ -1,0 +1,13 @@
+# Core Ontology, Reasoning & Validation
+rdflib>=7.0.0
+owlready2>=0.46
+pyshacl>=0.26.0
+
+# Data Processing & Export (JSON / Excel)
+pandas>=2.2.0
+openpyxl>=3.1.0
+
+# Scraping & parsing PDF (DES OJK / IDX)
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+pdfplumber>=0.11.0
