@@ -149,7 +149,7 @@ def main() -> None:
     if unannotated:
         print(f"\n[WARN] Kelas belum dianotasi ({len(unannotated)}): {', '.join(unannotated)}")
 
-    print("\n=== 1. CEK ATURAN BAKU ONTOCLEAN: PARENT (-R) TIDAK BOLEH PUNYA ANAK (+R) ===")
+    print("\n=== 1. CEK ATURAN BAKU : PARENT (-R) TIDAK BOLEH PUNYA ANAK (+R) ===")
     strict_violations = 0
     for c in classes:
         cname = short(c)
@@ -163,7 +163,7 @@ def main() -> None:
     if strict_violations == 0:
         print("[PASS] 0 pelanggaran pada aturan baku OntoClean (-R -> +R).")
 
-    print("\n=== 2. CEK PEWARISAN KETAT: PARENT (+R) -> ANAK (-R) (TRADE-OFF OWL/PELLET) ===")
+    print("\n=== 2. CEK PEWARISAN : PARENT (+R) -> ANAK (-R) (TRADE-OFF OWL/PELLET) ===")
     tradeoff_cases = 0
     for c in classes:
         cname = short(c)
