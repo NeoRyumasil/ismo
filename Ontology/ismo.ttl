@@ -35,22 +35,14 @@
 ismo:belongsToSector rdf:type owl:ObjectProperty ;
                      rdfs:subPropertyOf owl:topObjectProperty ;
                      rdf:type owl:FunctionalProperty ;
-                     rdfs:domain ismo:ListedIssuer ,
-                                 ismo:MarketParticipant ,
-                                 fibo-be-le-cb:StockCorporation ,
-                                 fibo-fbc-fi-fi:Issuer ;
-                     rdfs:range ismo:IDXICSector ,
-                                ismo:RegulatoryClassification ,
-                                fibo-fnd-arr-cls:Classifier .
+                     rdfs:domain ismo:ListedIssuer ;
+                     rdfs:range ismo:IDXICSector .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#conductsBusinessActivity
 ismo:conductsBusinessActivity rdf:type owl:ObjectProperty ;
                               rdfs:subPropertyOf owl:topObjectProperty ;
-                              rdfs:domain ismo:ListedIssuer ,
-                                          ismo:MarketParticipant ,
-                                          fibo-be-le-cb:StockCorporation ,
-                                          fibo-fbc-fi-fi:Issuer ;
+                              rdfs:domain ismo:ListedIssuer ;
                               rdfs:range ismo:BusinessActivity .
 
 
@@ -58,62 +50,35 @@ ismo:conductsBusinessActivity rdf:type owl:ObjectProperty ;
 ismo:forShare rdf:type owl:ObjectProperty ;
               rdfs:subPropertyOf owl:topObjectProperty ;
               rdfs:domain ismo:ShareHolding ;
-              rdfs:range ismo:EquitySecurity ,
-                         ismo:FinancialInstrument ,
-                         ismo:IDXListedShare ,
-                         fibo-fbc-fi-fi:FinancialInstrument ,
-                         fibo-sec-eq-eq:CommonShare ,
-                         fibo-sec-sec-lst:ListedSecurity .
+              rdfs:range ismo:IDXListedShare .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#governedByAutoRejection
 ismo:governedByAutoRejection rdf:type owl:ObjectProperty ;
                              rdfs:subPropertyOf owl:topObjectProperty ;
-                             rdfs:domain ismo:ListingBoard ,
-                                         ismo:MarketInfrastructure ;
-                             rdfs:range ismo:AutoRejectionRule ,
-                                        ismo:MarketInfrastructure .
+                             rdfs:domain ismo:ListingBoard ;
+                             rdfs:range ismo:AutoRejectionRule .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#hasCorporateAction
 ismo:hasCorporateAction rdf:type owl:ObjectProperty ;
                         rdfs:subPropertyOf owl:topObjectProperty ;
-                        rdfs:domain ismo:EquitySecurity ,
-                                    ismo:FinancialInstrument ,
-                                    ismo:IDXListedShare ,
-                                    fibo-fbc-fi-fi:FinancialInstrument ,
-                                    fibo-sec-eq-eq:CommonShare ,
-                                    fibo-sec-sec-lst:ListedSecurity ;
-                        rdfs:range ismo:CorporateAction ,
-                                   fibo-cae-ce-act:CorporateAction .
+                        rdfs:domain ismo:IDXListedShare ;
+                        rdfs:range ismo:CorporateAction .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#hasSpecialNotation
 ismo:hasSpecialNotation rdf:type owl:ObjectProperty ;
                         rdfs:subPropertyOf owl:topObjectProperty ;
-                        rdfs:domain ismo:EquitySecurity ,
-                                    ismo:FinancialInstrument ,
-                                    ismo:IDXListedShare ,
-                                    fibo-fbc-fi-fi:FinancialInstrument ,
-                                    fibo-sec-eq-eq:CommonShare ,
-                                    fibo-sec-sec-lst:ListedSecurity ;
-                        rdfs:range ismo:RegulatoryClassification ,
-                                   ismo:SpecialNotation ,
-                                   fibo-fnd-arr-cls:Classifier .
+                        rdfs:domain ismo:IDXListedShare ;
+                        rdfs:range ismo:SpecialNotation .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#includedInIndex
 ismo:includedInIndex rdf:type owl:ObjectProperty ;
                      rdfs:subPropertyOf owl:topObjectProperty ;
-                     rdfs:domain ismo:EquitySecurity ,
-                                 ismo:FinancialInstrument ,
-                                 ismo:IDXListedShare ,
-                                 fibo-fbc-fi-fi:FinancialInstrument ,
-                                 fibo-sec-eq-eq:CommonShare ,
-                                 fibo-sec-sec-lst:ListedSecurity ;
-                     rdfs:range ismo:EquityIndex ,
-                                ismo:MarketInfrastructure ,
-                                fibo-ind-mkt-bas:EquityIndex .
+                     rdfs:domain ismo:IDXListedShare ;
+                     rdfs:range ismo:EquityIndex .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#issuedBy
@@ -121,117 +86,66 @@ ismo:issuedBy rdf:type owl:ObjectProperty ;
               rdfs:subPropertyOf owl:topObjectProperty ;
               owl:inverseOf ismo:issuesShare ;
               rdf:type owl:FunctionalProperty ;
-              rdfs:domain ismo:EquitySecurity ,
-                          ismo:FinancialInstrument ,
-                          ismo:IDXListedShare ,
-                          fibo-fbc-fi-fi:FinancialInstrument ,
-                          fibo-sec-eq-eq:CommonShare ,
-                          fibo-sec-sec-lst:ListedSecurity ;
-              rdfs:range ismo:ListedIssuer ,
-                         ismo:MarketParticipant ,
-                         fibo-be-le-cb:StockCorporation ,
-                         fibo-fbc-fi-fi:Issuer .
+              rdfs:domain ismo:IDXListedShare ;
+              rdfs:range ismo:ListedIssuer .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#issuesShare
 ismo:issuesShare rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf owl:topObjectProperty ;
-                 rdfs:domain ismo:ListedIssuer ,
-                             ismo:MarketParticipant ,
-                             fibo-be-le-cb:StockCorporation ,
-                             fibo-fbc-fi-fi:Issuer ;
-                 rdfs:range ismo:EquitySecurity ,
-                            ismo:FinancialInstrument ,
-                            ismo:IDXListedShare ,
-                            fibo-fbc-fi-fi:FinancialInstrument ,
-                            fibo-sec-eq-eq:CommonShare ,
-                            fibo-sec-sec-lst:ListedSecurity .
+                 rdfs:domain ismo:ListedIssuer ;
+                 rdfs:range ismo:IDXListedShare .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#listedInDES
 ismo:listedInDES rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf owl:topObjectProperty ;
-                 rdfs:domain ismo:FinancialInstrument ,
-                             fibo-fbc-fi-fi:FinancialInstrument ;
-                 rdfs:range ismo:RegulatoryClassification ,
-                            ismo:ShariaSecuritiesList ,
-                            fibo-fnd-arr-cls:Classifier ,
-                            fibo-fnd-arr-doc:Document ,
-                            fibo-fnd-arr-doc:Record .
+                 rdfs:domain ismo:FinancialInstrument ;
+                 rdfs:range ismo:ShariaSecuritiesList .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#listedOnBoard
 ismo:listedOnBoard rdf:type owl:ObjectProperty ;
                    rdfs:subPropertyOf owl:topObjectProperty ;
                    rdf:type owl:FunctionalProperty ;
-                   rdfs:domain ismo:EquitySecurity ,
-                               ismo:FinancialInstrument ,
-                               ismo:IDXListedShare ,
-                               fibo-fbc-fi-fi:FinancialInstrument ,
-                               fibo-sec-eq-eq:CommonShare ,
-                               fibo-sec-sec-lst:ListedSecurity ;
-                   rdfs:range ismo:ListingBoard ,
-                              ismo:MarketInfrastructure .
+                   rdfs:domain ismo:IDXListedShare ;
+                   rdfs:range ismo:ListingBoard .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#operatedBy
 ismo:operatedBy rdf:type owl:ObjectProperty ;
                 rdfs:subPropertyOf owl:topObjectProperty ;
                 rdf:type owl:FunctionalProperty ;
-                rdfs:domain ismo:ListingBoard ,
-                            ismo:MarketInfrastructure ;
-                rdfs:range ismo:MarketParticipant ,
-                           ismo:RegulatoryAgency ,
-                           ismo:StockExchange ,
-                           fibo-fbc-fct-mkt:Exchange ,
-                           fibo-fbc-fct-rga:RegulatoryAgency .
+                rdfs:domain ismo:ListingBoard ;
+                rdfs:range ismo:StockExchange .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#publishedBy
 ismo:publishedBy rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf owl:topObjectProperty ;
                  rdf:type owl:FunctionalProperty ;
-                 rdfs:domain ismo:RegulatoryClassification ,
-                             ismo:ShariaSecuritiesList ,
-                             fibo-fnd-arr-cls:Classifier ,
-                             fibo-fnd-arr-doc:Document ,
-                             fibo-fnd-arr-doc:Record ;
-                 rdfs:range ismo:CapitalMarketRegulator ,
-                            ismo:MarketParticipant ,
-                            ismo:RegulatoryAgency ,
-                            fibo-fbc-fct-rga:RegulatoryAgency .
+                 rdfs:domain ismo:ShariaSecuritiesList ;
+                 rdfs:range ismo:CapitalMarketRegulator .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#screenedUnderRule
 ismo:screenedUnderRule rdf:type owl:ObjectProperty ;
                        rdfs:subPropertyOf owl:topObjectProperty ;
-                       rdfs:domain ismo:RegulatoryClassification ,
-                                   ismo:ShariaSecuritiesList ,
-                                   fibo-fnd-arr-cls:Classifier ,
-                                   fibo-fnd-arr-doc:Document ,
-                                   fibo-fnd-arr-doc:Record ;
-                       rdfs:range ismo:RegulatoryClassification ,
-                                  ismo:ShariaScreeningRule ,
-                                  fibo-fnd-arr-cls:Classifier .
+                       rdfs:domain ismo:ShariaSecuritiesList ;
+                       rdfs:range ismo:ShariaScreeningRule .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#tradedWithMechanism
 ismo:tradedWithMechanism rdf:type owl:ObjectProperty ;
                          rdfs:subPropertyOf owl:topObjectProperty ;
-                         rdfs:domain ismo:EquitySecurity ,
-                                     ismo:FinancialInstrument ,
-                                     ismo:IDXListedShare ,
-                                     fibo-fbc-fi-fi:FinancialInstrument ,
-                                     fibo-sec-eq-eq:CommonShare ,
-                                     fibo-sec-sec-lst:ListedSecurity ;
+                         rdfs:domain ismo:IDXListedShare ;
                          rdfs:range ismo:TradingMechanism .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#triggersPriceEffect
 ismo:triggersPriceEffect rdf:type owl:ObjectProperty ;
                          rdfs:subPropertyOf owl:topObjectProperty ;
-                         rdfs:domain ismo:CorporateAction ,
-                                     fibo-cae-ce-act:CorporateAction ;
+                         rdfs:domain ismo:CorporateAction ;
                          rdfs:range ismo:MarketPriceEffect .
 
 
@@ -239,10 +153,8 @@ ismo:triggersPriceEffect rdf:type owl:ObjectProperty ;
 ismo:usesTradingMechanism rdf:type owl:ObjectProperty ;
                           rdfs:subPropertyOf owl:topObjectProperty ;
                           rdf:type owl:FunctionalProperty ;
-                          rdfs:domain ismo:ListingBoard ,
-                                      ismo:MarketInfrastructure ;
-                          rdfs:range ismo:MarketInfrastructure ,
-                                     ismo:TradingMechanism .
+                          rdfs:domain ismo:ListingBoard ;
+                          rdfs:range ismo:TradingMechanism .
 
 
 #################################################################
@@ -252,36 +164,21 @@ ismo:usesTradingMechanism rdf:type owl:ObjectProperty ;
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#arNominalLimit
 ismo:arNominalLimit rdf:type owl:DatatypeProperty ;
                     rdfs:subPropertyOf owl:topDataProperty ;
-                    rdfs:domain ismo:EquitySecurity ,
-                                ismo:FinancialInstrument ,
-                                ismo:IDXListedShare ,
-                                fibo-fbc-fi-fi:FinancialInstrument ,
-                                fibo-sec-eq-eq:CommonShare ,
-                                fibo-sec-sec-lst:ListedSecurity ;
+                    rdfs:domain ismo:IDXListedShare ;
                     rdfs:range xsd:decimal .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#araPercentage
 ismo:araPercentage rdf:type owl:DatatypeProperty ;
                    rdfs:subPropertyOf owl:topDataProperty ;
-                   rdfs:domain ismo:EquitySecurity ,
-                               ismo:FinancialInstrument ,
-                               ismo:IDXListedShare ,
-                               fibo-fbc-fi-fi:FinancialInstrument ,
-                               fibo-sec-eq-eq:CommonShare ,
-                               fibo-sec-sec-lst:ListedSecurity ;
+                   rdfs:domain ismo:IDXListedShare ;
                    rdfs:range xsd:decimal .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#arbPercentage
 ismo:arbPercentage rdf:type owl:DatatypeProperty ;
                    rdfs:subPropertyOf owl:topDataProperty ;
-                   rdfs:domain ismo:EquitySecurity ,
-                               ismo:FinancialInstrument ,
-                               ismo:IDXListedShare ,
-                               fibo-fbc-fi-fi:FinancialInstrument ,
-                               fibo-sec-eq-eq:CommonShare ,
-                               fibo-sec-sec-lst:ListedSecurity ;
+                   rdfs:domain ismo:IDXListedShare ;
                    rdfs:range xsd:decimal .
 
 
@@ -289,18 +186,14 @@ ismo:arbPercentage rdf:type owl:DatatypeProperty ;
 ismo:cumDate rdf:type owl:DatatypeProperty ;
              rdfs:subPropertyOf owl:topDataProperty ;
              rdf:type owl:FunctionalProperty ;
-             rdfs:domain ismo:CorporateAction ,
-                         ismo:DividendAction ,
-                         fibo-cae-ce-act:CorporateAction ;
+             rdfs:domain ismo:DividendAction ;
              rdfs:range xsd:dateTime .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#cumPriceIDR
 ismo:cumPriceIDR rdf:type owl:DatatypeProperty ;
                  rdfs:subPropertyOf owl:topDataProperty ;
-                 rdfs:domain ismo:CorporateAction ,
-                             ismo:DividendAction ,
-                             fibo-cae-ce-act:CorporateAction ;
+                 rdfs:domain ismo:DividendAction ;
                  rdfs:range xsd:decimal .
 
 
@@ -308,12 +201,7 @@ ismo:cumPriceIDR rdf:type owl:DatatypeProperty ;
 ismo:displayCode rdf:type owl:DatatypeProperty ;
                  rdfs:subPropertyOf owl:topDataProperty ;
                  rdf:type owl:FunctionalProperty ;
-                 rdfs:domain ismo:EquitySecurity ,
-                             ismo:FinancialInstrument ,
-                             ismo:IDXListedShare ,
-                             fibo-fbc-fi-fi:FinancialInstrument ,
-                             fibo-sec-eq-eq:CommonShare ,
-                             fibo-sec-sec-lst:ListedSecurity ;
+                 rdfs:domain ismo:IDXListedShare ;
                  rdfs:range xsd:string .
 
 
@@ -321,9 +209,7 @@ ismo:displayCode rdf:type owl:DatatypeProperty ;
 ismo:dividendPerShareIDR rdf:type owl:DatatypeProperty ;
                          rdfs:subPropertyOf owl:topDataProperty ;
                          rdf:type owl:FunctionalProperty ;
-                         rdfs:domain ismo:CorporateAction ,
-                                     ismo:DividendAction ,
-                                     fibo-cae-ce-act:CorporateAction ;
+                         rdfs:domain ismo:DividendAction ;
                          rdfs:range [ rdf:type rdfs:Datatype ;
                                       owl:onDatatype xsd:decimal ;
                                       owl:withRestrictions ( [ xsd:minInclusive 0.0
@@ -336,18 +222,14 @@ ismo:dividendPerShareIDR rdf:type owl:DatatypeProperty ;
 ismo:exDate rdf:type owl:DatatypeProperty ;
             rdfs:subPropertyOf owl:topDataProperty ;
             rdf:type owl:FunctionalProperty ;
-            rdfs:domain ismo:CorporateAction ,
-                        ismo:DividendAction ,
-                        fibo-cae-ce-act:CorporateAction ;
+            rdfs:domain ismo:DividendAction ;
             rdfs:range xsd:dateTime .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#exPriceIDR
 ismo:exPriceIDR rdf:type owl:DatatypeProperty ;
                 rdfs:subPropertyOf owl:topDataProperty ;
-                rdfs:domain ismo:CorporateAction ,
-                            ismo:DividendAction ,
-                            fibo-cae-ce-act:CorporateAction ;
+                rdfs:domain ismo:DividendAction ;
                 rdfs:range xsd:decimal .
 
 
@@ -355,10 +237,7 @@ ismo:exPriceIDR rdf:type owl:DatatypeProperty ;
 ismo:interestDebtRatio rdf:type owl:DatatypeProperty ;
                        rdfs:subPropertyOf owl:topDataProperty ;
                        rdf:type owl:FunctionalProperty ;
-                       rdfs:domain ismo:ListedIssuer ,
-                                   ismo:MarketParticipant ,
-                                   fibo-be-le-cb:StockCorporation ,
-                                   fibo-fbc-fi-fi:Issuer ;
+                       rdfs:domain ismo:ListedIssuer ;
                        rdfs:range [ rdf:type rdfs:Datatype ;
                                     owl:onDatatype xsd:decimal ;
                                     owl:withRestrictions ( [ xsd:minInclusive 0.0
@@ -373,10 +252,7 @@ ismo:interestDebtRatio rdf:type owl:DatatypeProperty ;
 ismo:issuerName rdf:type owl:DatatypeProperty ;
                 rdfs:subPropertyOf owl:topDataProperty ;
                 rdf:type owl:FunctionalProperty ;
-                rdfs:domain ismo:ListedIssuer ,
-                            ismo:MarketParticipant ,
-                            fibo-be-le-cb:StockCorporation ,
-                            fibo-fbc-fi-fi:Issuer ;
+                rdfs:domain ismo:ListedIssuer ;
                 rdfs:range xsd:string .
 
 
@@ -384,12 +260,7 @@ ismo:issuerName rdf:type owl:DatatypeProperty ;
 ismo:listingDate rdf:type owl:DatatypeProperty ;
                  rdfs:subPropertyOf owl:topDataProperty ;
                  rdf:type owl:FunctionalProperty ;
-                 rdfs:domain ismo:EquitySecurity ,
-                             ismo:FinancialInstrument ,
-                             ismo:IDXListedShare ,
-                             fibo-fbc-fi-fi:FinancialInstrument ,
-                             fibo-sec-eq-eq:CommonShare ,
-                             fibo-sec-sec-lst:ListedSecurity ;
+                 rdfs:domain ismo:IDXListedShare ;
                  rdfs:range xsd:dateTime .
 
 
@@ -397,9 +268,7 @@ ismo:listingDate rdf:type owl:DatatypeProperty ;
 ismo:maxDebtRatioThreshold rdf:type owl:DatatypeProperty ;
                            rdfs:subPropertyOf owl:topDataProperty ;
                            rdf:type owl:FunctionalProperty ;
-                           rdfs:domain ismo:RegulatoryClassification ,
-                                       ismo:ShariaScreeningRule ,
-                                       fibo-fnd-arr-cls:Classifier ;
+                           rdfs:domain ismo:ShariaScreeningRule ;
                            rdfs:range [ rdf:type rdfs:Datatype ;
                                         owl:onDatatype xsd:decimal ;
                                         owl:withRestrictions ( [ xsd:minInclusive 0.0
@@ -414,9 +283,7 @@ ismo:maxDebtRatioThreshold rdf:type owl:DatatypeProperty ;
 ismo:maxNonHalalRatioThreshold rdf:type owl:DatatypeProperty ;
                                rdfs:subPropertyOf owl:topDataProperty ;
                                rdf:type owl:FunctionalProperty ;
-                               rdfs:domain ismo:RegulatoryClassification ,
-                                           ismo:ShariaScreeningRule ,
-                                           fibo-fnd-arr-cls:Classifier ;
+                               rdfs:domain ismo:ShariaScreeningRule ;
                                rdfs:range [ rdf:type rdfs:Datatype ;
                                             owl:onDatatype xsd:decimal ;
                                             owl:withRestrictions ( [ xsd:minInclusive 0.0
@@ -445,10 +312,7 @@ ismo:minPriceIDR rdf:type owl:DatatypeProperty ;
 ismo:nonHalalRevenueRatio rdf:type owl:DatatypeProperty ;
                           rdfs:subPropertyOf owl:topDataProperty ;
                           rdf:type owl:FunctionalProperty ;
-                          rdfs:domain ismo:ListedIssuer ,
-                                      ismo:MarketParticipant ,
-                                      fibo-be-le-cb:StockCorporation ,
-                                      fibo-fbc-fi-fi:Issuer ;
+                          rdfs:domain ismo:ListedIssuer ;
                           rdfs:range [ rdf:type rdfs:Datatype ;
                                        owl:onDatatype xsd:decimal ;
                                        owl:withRestrictions ( [ xsd:minInclusive 0.0
@@ -463,9 +327,7 @@ ismo:nonHalalRevenueRatio rdf:type owl:DatatypeProperty ;
 ismo:notationCode rdf:type owl:DatatypeProperty ;
                   rdfs:subPropertyOf owl:topDataProperty ;
                   rdf:type owl:FunctionalProperty ;
-                  rdfs:domain ismo:RegulatoryClassification ,
-                              ismo:SpecialNotation ,
-                              fibo-fnd-arr-cls:Classifier ;
+                  rdfs:domain ismo:SpecialNotation ;
                   rdfs:range xsd:string .
 
 
@@ -473,9 +335,7 @@ ismo:notationCode rdf:type owl:DatatypeProperty ;
 ismo:notationMeaning rdf:type owl:DatatypeProperty ;
                      rdfs:subPropertyOf owl:topDataProperty ;
                      rdf:type owl:FunctionalProperty ;
-                     rdfs:domain ismo:RegulatoryClassification ,
-                                 ismo:SpecialNotation ,
-                                 fibo-fnd-arr-cls:Classifier ;
+                     rdfs:domain ismo:SpecialNotation ;
                      rdfs:range xsd:string .
 
 
@@ -483,9 +343,7 @@ ismo:notationMeaning rdf:type owl:DatatypeProperty ;
 ismo:paymentDate rdf:type owl:DatatypeProperty ;
                  rdfs:subPropertyOf owl:topDataProperty ;
                  rdf:type owl:FunctionalProperty ;
-                 rdfs:domain ismo:CorporateAction ,
-                             ismo:DividendAction ,
-                             fibo-cae-ce-act:CorporateAction ;
+                 rdfs:domain ismo:DividendAction ;
                  rdfs:range xsd:dateTime .
 
 
@@ -507,29 +365,21 @@ ismo:purchaseDate rdf:type owl:DatatypeProperty ;
 ismo:recordingDate rdf:type owl:DatatypeProperty ;
                    rdfs:subPropertyOf owl:topDataProperty ;
                    rdf:type owl:FunctionalProperty ;
-                   rdfs:domain ismo:CorporateAction ,
-                               ismo:DividendAction ,
-                               fibo-cae-ce-act:CorporateAction ;
+                   rdfs:domain ismo:DividendAction ;
                    rdfs:range xsd:dateTime .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#referencePrice
 ismo:referencePrice rdf:type owl:DatatypeProperty ;
                     rdfs:subPropertyOf owl:topDataProperty ;
-                    rdfs:domain ismo:EquitySecurity ,
-                                ismo:FinancialInstrument ,
-                                ismo:IDXListedShare ,
-                                fibo-fbc-fi-fi:FinancialInstrument ,
-                                fibo-sec-eq-eq:CommonShare ,
-                                fibo-sec-sec-lst:ListedSecurity ;
+                    rdfs:domain ismo:IDXListedShare ;
                     rdfs:range xsd:decimal .
 
 
 ###  http://www.semanticweb.org/ismo/ontologies/2026/ismo#regulationRef
 ismo:regulationRef rdf:type owl:DatatypeProperty ;
                    rdfs:subPropertyOf owl:topDataProperty ;
-                   rdfs:domain ismo:RegulatoryClassification ,
-                               fibo-fnd-arr-cls:Classifier ;
+                   rdfs:domain ismo:RegulatoryClassification ;
                    rdfs:range xsd:string .
 
 
@@ -537,12 +387,7 @@ ismo:regulationRef rdf:type owl:DatatypeProperty ;
 ismo:tickerSymbol rdf:type owl:DatatypeProperty ;
                   rdfs:subPropertyOf owl:topDataProperty ;
                   rdf:type owl:FunctionalProperty ;
-                  rdfs:domain ismo:EquitySecurity ,
-                              ismo:FinancialInstrument ,
-                              ismo:IDXListedShare ,
-                              fibo-fbc-fi-fi:FinancialInstrument ,
-                              fibo-sec-eq-eq:CommonShare ,
-                              fibo-sec-sec-lst:ListedSecurity ;
+                  rdfs:domain ismo:IDXListedShare ;
                   rdfs:range xsd:string .
 
 
@@ -550,9 +395,7 @@ ismo:tickerSymbol rdf:type owl:DatatypeProperty ;
 ismo:totalCashDividendIDR rdf:type owl:DatatypeProperty ;
                           rdfs:subPropertyOf owl:topDataProperty ;
                           rdf:type owl:FunctionalProperty ;
-                          rdfs:domain ismo:CorporateAction ,
-                                      ismo:DividendAction ,
-                                      fibo-cae-ce-act:CorporateAction ;
+                          rdfs:domain ismo:DividendAction ;
                           rdfs:range [ rdf:type rdfs:Datatype ;
                                        owl:onDatatype xsd:decimal ;
                                        owl:withRestrictions ( [ xsd:minInclusive 0.0
