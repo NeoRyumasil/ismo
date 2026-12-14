@@ -23,8 +23,9 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 """
 
-MAX_CUSTOM_SPARQL_ROWS = 100
-MAX_LIMIT_PARAM = 200
+DEFAULT_LIST_LIMIT = 15
+MAX_LIST_LIMIT = 20
+MAX_CUSTOM_SPARQL_ROWS = 15
 
 # Kata kunci yang dilarang pada custom SPARQL (hanya izinkan SELECT read-only)
 FORBIDDEN_SPARQL_KEYWORDS = re.compile(
@@ -82,13 +83,68 @@ def _sanitize_sparql_string(value: str) -> str:
     return value.strip().replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ").replace("\r", " ")
 
 
-def _clamp_limit(limit: Any, default: int = 50) -> int:
-    """Memastikan parameter limit adalah integer positif yang aman."""
+def _clean_optional_str(value: Any) -> Optional[str]:
+    """Menormalisasi parameter string opsional; None, '', 'null', atau 'none' dianggap None."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text or text.lower() in {"null", "none"}:
+        return None
+    return text
+
+
+def _clean_optional_bool(value: Any, default: bool = False) -> bool:
+    """Menormalisasi parameter boolean opsional secara aman."""
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in {"true", "1", "yes", "ya"}:
+        return True
+    if text in {"false", "0", "no", "tidak", "", "null", "none"}:
+        return False
+    return default
+
+
+def _clamp_limit(
+    limit: Any,
+    default: int = DEFAULT_LIST_LIMIT,
+    max_val: int = MAX_LIST_LIMIT,
+) -> int:
+    """Memastikan parameter limit adalah integer positif dalam batas hemat token."""
+    if limit is None or isinstance(limit, bool):
+        return default
+    if isinstance(limit, str) and limit.strip().lower() in {"", "null", "none"}:
+        return default
     try:
         parsed = int(limit)
     except (TypeError, ValueError):
         return default
-    return max(1, min(parsed, MAX_LIMIT_PARAM))
+    return max(1, min(parsed, max_val))
+
+
+def _compact_dict(record: Dict[str, Any]) -> Dict[str, Any]:
+    """Menghapus key bernilai None atau string kosong agar payload JSON hemat token."""
+    compacted: Dict[str, Any] = {}
+    for key, val in record.items():
+        if val is None:
+            continue
+        if isinstance(val, str) and not val.strip():
+            continue
+        compacted[key] = val
+    return compacted
+
+
+def _pack_list_result(items: List[Dict[str, Any]], limit: int) -> Dict[str, Any]:
+    """Membungkus hasil daftar menjadi struktur ringkas {total_found, showing, data}."""
+    total_found = len(items)
+    shown = [_compact_dict(item) for item in items[:limit]]
+    return {
+        "total_found": total_found,
+        "showing": len(shown),
+        "data": shown,
+    }
 
 
 # ==============================================================================
@@ -166,13 +222,13 @@ def get_stock_detail(graph: Graph, ticker: str) -> Dict[str, Any]:
 
     if is_sharia:
         if is_sharia_issuer:
-            sharia_status = "ShariaCompliantShare (Kategori I - Emiten Syariah)"
+            sharia_status = "Saham Syariah — Kategori I (Emiten Syariah DES OJK)"
         elif is_screened_sharia:
-            sharia_status = "ShariaCompliantShare (Kategori II - Lolos Screening DES)"
+            sharia_status = "Saham Syariah — Kategori II (Lolos Screening DES OJK)"
         else:
-            sharia_status = "ShariaCompliantShare (Masuk DES OJK)"
+            sharia_status = "Saham Syariah (Terdaftar DES OJK)"
     elif is_non_sharia:
-        sharia_status = "NonShariaShare (Non-Syariah)"
+        sharia_status = "Saham Non-Syariah"
     else:
         sharia_status = "Tidak terklasifikasi di DES OJK"
 
@@ -189,11 +245,13 @@ def get_stock_detail(graph: Graph, ticker: str) -> Dict[str, Any]:
     }}
     ORDER BY ?code
     """
-    notations: List[Dict[str, Optional[str]]] = [
-        {
-            "notationCode": _local_name(n.code),
-            "notationMeaning": _local_name(n.meaning),
-        }
+    notations: List[Dict[str, Any]] = [
+        _compact_dict(
+            {
+                "notationCode": _local_name(n.code),
+                "notationMeaning": _local_name(n.meaning),
+            }
+        )
         for n in graph.query(notations_query)
     ]
 
@@ -214,55 +272,59 @@ def get_stock_detail(graph: Graph, ticker: str) -> Dict[str, Any]:
         for idx in graph.query(indices_query)
     ]
 
-    return {
-        "found": True,
-        "tickerSymbol": _local_name(row.ticker),
-        "displayCode": _local_name(row.displayCode),
-        "issuerName": _local_name(row.issuerName),
-        "sector": _local_name(row.sectorLabel),
-        "listedOnBoard": _local_name(row.board),
-        "tradedWithMechanism": _local_name(row.mechanism),
-        "listingDate": _format_date(row.listingDate),
-        "shariaStatus": sharia_status,
-        "referencePrice": _to_number_or_str(row.refPrice),
-        "minPriceIDR": _to_number_or_str(row.minPrice),
-        "araPercentage": _to_number_or_str(row.ara),
-        "arbPercentage": _to_number_or_str(row.arb),
-        "hasSpecialNotation": notations,
-        "includedInIndex": indices,
-        "isFlaggedSharia": "FlaggedShariaShare" in share_types,
-        "isWatchlist": "WatchlistListedShare" in share_types,
-        "isHighRiskWatchlist": "HighRiskWatchlistShare" in share_types,
-        "isPreOpeningEligible": "PreOpeningEligibleShare" in share_types,
-    }
+    return _compact_dict(
+        {
+            "found": True,
+            "tickerSymbol": _local_name(row.ticker),
+            "displayCode": _local_name(row.displayCode),
+            "issuerName": _local_name(row.issuerName),
+            "sector": _local_name(row.sectorLabel),
+            "listedOnBoard": _local_name(row.board),
+            "tradedWithMechanism": _local_name(row.mechanism),
+            "listingDate": _format_date(row.listingDate),
+            "shariaStatus": sharia_status,
+            "referencePrice": _to_number_or_str(row.refPrice),
+            "minPriceIDR": _to_number_or_str(row.minPrice),
+            "araPercentage": _to_number_or_str(row.ara),
+            "arbPercentage": _to_number_or_str(row.arb),
+            "hasSpecialNotation": notations,
+            "includedInIndex": indices,
+            "isFlaggedSharia": "FlaggedShariaShare" in share_types,
+            "isWatchlist": "WatchlistListedShare" in share_types,
+            "isHighRiskWatchlist": "HighRiskWatchlistShare" in share_types,
+            "isPreOpeningEligible": "PreOpeningEligibleShare" in share_types,
+        }
+    )
 
 
-def get_flagged_sharia_shares(graph: Graph, limit: int = 50) -> List[Dict[str, Any]]:
+def get_flagged_sharia_shares(
+    graph: Graph,
+    limit: Optional[int] = DEFAULT_LIST_LIMIT,
+) -> Dict[str, Any]:
     """
-    2. Mengambil daftar saham bertipe ismo:FlaggedShariaShare beserta
-    tickerSymbol, displayCode, issuerName, listedOnBoard, dan notationCode.
+    2. Mengambil daftar saham bertipe ismo:FlaggedShariaShare secara ringkas
+    dalam format {total_found, showing, data}.
     """
-    safe_limit = _clamp_limit(limit, default=50)
-    query = SPARQL_PREFIXES + f"""
+    safe_limit = _clamp_limit(limit, default=DEFAULT_LIST_LIMIT)
+    query = SPARQL_PREFIXES + """
     SELECT ?ticker ?displayCode ?issuerName ?board
            (GROUP_CONCAT(DISTINCT STR(?code); separator=", ") AS ?notations)
-    WHERE {{
+    WHERE {
         ?share rdf:type ismo:FlaggedShariaShare ;
                ismo:tickerSymbol ?ticker .
-        OPTIONAL {{ ?share ismo:displayCode ?displayCode . }}
-        OPTIONAL {{ ?share ismo:listedOnBoard ?board . }}
-        OPTIONAL {{
+        OPTIONAL { ?share ismo:displayCode ?displayCode . }
+        OPTIONAL { ?share ismo:listedOnBoard ?board . }
+        OPTIONAL {
             ?share ismo:issuedBy ?issuer .
-            OPTIONAL {{ ?issuer ismo:issuerName ?issuerName . }}
-        }}
-        OPTIONAL {{
+            OPTIONAL { ?issuer ismo:issuerName ?issuerName . }
+        }
+        OPTIONAL {
             ?share ismo:hasSpecialNotation ?notation .
             ?notation ismo:notationCode ?code .
-        }}
-    }}
+        }
+    }
     GROUP BY ?ticker ?displayCode ?issuerName ?board
     ORDER BY ?ticker
-    LIMIT {safe_limit}
     """
 
     results: List[Dict[str, Any]] = []
@@ -276,21 +338,22 @@ def get_flagged_sharia_shares(graph: Graph, limit: int = 50) -> List[Dict[str, A
                 "notationCode": _local_name(row.notations) or None,
             }
         )
-    return results
+    return _pack_list_result(results, safe_limit)
 
 
 def get_watchlist_shares(
     graph: Graph,
-    high_risk_only: bool = False,
-    limit: int = 50,
-) -> List[Dict[str, Any]]:
+    high_risk_only: Optional[bool] = False,
+    limit: Optional[int] = DEFAULT_LIST_LIMIT,
+) -> Dict[str, Any]:
     """
     3. Mengambil saham bertipe ismo:WatchlistListedShare (atau
-    ismo:HighRiskWatchlistShare jika high_risk_only=True) beserta
-    tickerSymbol, displayCode, referencePrice, dan notasinya.
+    ismo:HighRiskWatchlistShare jika high_risk_only=True) dalam format
+    ringkas {total_found, showing, data}.
     """
-    safe_limit = _clamp_limit(limit, default=50)
-    target_class = "ismo:HighRiskWatchlistShare" if high_risk_only else "ismo:WatchlistListedShare"
+    safe_limit = _clamp_limit(limit, default=DEFAULT_LIST_LIMIT)
+    is_high_risk = _clean_optional_bool(high_risk_only, default=False)
+    target_class = "ismo:HighRiskWatchlistShare" if is_high_risk else "ismo:WatchlistListedShare"
 
     query = SPARQL_PREFIXES + f"""
     SELECT ?ticker ?displayCode ?issuerName ?refPrice ?board
@@ -312,7 +375,6 @@ def get_watchlist_shares(
     }}
     GROUP BY ?ticker ?displayCode ?issuerName ?refPrice ?board
     ORDER BY ?ticker
-    LIMIT {safe_limit}
     """
 
     results: List[Dict[str, Any]] = []
@@ -327,17 +389,17 @@ def get_watchlist_shares(
                 "notations": _local_name(row.notations) or None,
             }
         )
-    return results
+    return _pack_list_result(results, safe_limit)
 
 
-def get_dividend_schedule(graph: Graph, ticker: str) -> List[Dict[str, Any]]:
+def get_dividend_schedule(graph: Graph, ticker: str) -> Dict[str, Any]:
     """
     4. Mengambil data aksi korporasi dividen (ismo:hasCorporateAction bertipe
-    ismo:DividendAction) untuk ticker tertentu.
+    ismo:DividendAction) untuk ticker tertentu dalam format {total_found, showing, data}.
     """
     clean_ticker = _sanitize_sparql_string(ticker).upper()
     if not clean_ticker:
-        return []
+        return {"total_found": 0, "showing": 0, "data": []}
 
     query = SPARQL_PREFIXES + f"""
     SELECT DISTINCT
@@ -370,7 +432,6 @@ def get_dividend_schedule(graph: Graph, ticker: str) -> List[Dict[str, Any]]:
         action_name = _local_name(row.action) or ""
         div_type = _local_name(row.specificType) or "DividendAction"
         if action_name in seen_actions:
-            # Prioritaskan InterimCashDividend jika muncul lebih spesifik
             if div_type == "InterimCashDividend":
                 seen_actions[action_name]["dividendType"] = div_type
             continue
@@ -387,7 +448,7 @@ def get_dividend_schedule(graph: Graph, ticker: str) -> List[Dict[str, Any]]:
         }
         seen_actions[action_name] = record
         results.append(record)
-    return results
+    return _pack_list_result(results, MAX_LIST_LIMIT)
 
 
 def get_notation_meaning(graph: Graph, notation_code: str) -> Dict[str, Any]:
@@ -424,35 +485,40 @@ def get_notation_meaning(graph: Graph, notation_code: str) -> Dict[str, Any]:
         }
 
     row = rows[0]
-    return {
-        "found": True,
-        "notationURI": _local_name(row.notation),
-        "notationCode": _local_name(row.code),
-        "categoryClass": _local_name(row.category),
-        "notationMeaning": _local_name(row.meaning),
-    }
+    return _compact_dict(
+        {
+            "found": True,
+            "notationURI": _local_name(row.notation),
+            "notationCode": _local_name(row.code),
+            "categoryClass": _local_name(row.category),
+            "notationMeaning": _local_name(row.meaning),
+        }
+    )
 
 
-def get_preopening_eligible_shares(graph: Graph, limit: int = 50) -> List[Dict[str, Any]]:
+def get_preopening_eligible_shares(
+    graph: Graph,
+    limit: Optional[int] = DEFAULT_LIST_LIMIT,
+) -> Dict[str, Any]:
     """
-    6. Mengambil daftar saham bertipe ismo:PreOpeningEligibleShare.
+    6. Mengambil daftar saham bertipe ismo:PreOpeningEligibleShare dalam format
+    ringkas {total_found, showing, data}.
     """
-    safe_limit = _clamp_limit(limit, default=50)
-    query = SPARQL_PREFIXES + f"""
+    safe_limit = _clamp_limit(limit, default=DEFAULT_LIST_LIMIT)
+    query = SPARQL_PREFIXES + """
     SELECT DISTINCT ?ticker ?displayCode ?issuerName ?board ?mechanism
-    WHERE {{
+    WHERE {
         ?share rdf:type ismo:PreOpeningEligibleShare ;
                ismo:tickerSymbol ?ticker .
-        OPTIONAL {{ ?share ismo:displayCode ?displayCode . }}
-        OPTIONAL {{ ?share ismo:listedOnBoard ?board . }}
-        OPTIONAL {{ ?share ismo:tradedWithMechanism ?mechanism . }}
-        OPTIONAL {{
+        OPTIONAL { ?share ismo:displayCode ?displayCode . }
+        OPTIONAL { ?share ismo:listedOnBoard ?board . }
+        OPTIONAL { ?share ismo:tradedWithMechanism ?mechanism . }
+        OPTIONAL {
             ?share ismo:issuedBy ?issuer .
-            OPTIONAL {{ ?issuer ismo:issuerName ?issuerName . }}
-        }}
-    }}
+            OPTIONAL { ?issuer ismo:issuerName ?issuerName . }
+        }
+    }
     ORDER BY ?ticker
-    LIMIT {safe_limit}
     """
 
     results: List[Dict[str, Any]] = []
@@ -466,7 +532,543 @@ def get_preopening_eligible_shares(graph: Graph, limit: int = 50) -> List[Dict[s
                 "tradedWithMechanism": _local_name(row.mechanism),
             }
         )
-    return results
+    return _pack_list_result(results, safe_limit)
+
+
+def _map_trading_mechanism(mechanism: Optional[str]) -> Optional[str]:
+    """Memetakan input nama mekanisme perdagangan ke URI lokal ismo:*."""
+    if not mechanism or not mechanism.strip():
+        return None
+    norm = re.sub(r"[\s_-]+", " ", mechanism.strip().lower())
+    if "fca" in norm or "full call" in norm or "call auction" in norm:
+        return "ismo:Mekanisme_Full_Call_Auction"
+    if "continuous" in norm or "reguler" in norm or "regular" in norm:
+        return "ismo:Mekanisme_Continuous_Auction"
+    return None
+
+
+def get_shares_by_notation_and_mechanism(
+    graph: Graph,
+    notation_codes: Optional[List[str]] = None,
+    mechanism: Optional[str] = None,
+    limit: Optional[int] = DEFAULT_LIST_LIMIT,
+) -> Dict[str, Any]:
+    """
+    7. Mengambil daftar saham berdasarkan kombinasi notasi khusus (logika OR)
+    dan/atau mekanisme perdagangan (Full Call Auction / Continuous Auction)
+    dalam format ringkas {total_found, showing, data}.
+    """
+    safe_limit = _clamp_limit(limit, default=DEFAULT_LIST_LIMIT)
+
+    # Normalisasi notation_codes (mendukung list[str], None, "", "null", atau string dipisah koma)
+    cleaned_codes: List[str] = []
+    if notation_codes is not None:
+        if isinstance(notation_codes, str):
+            norm_str = _clean_optional_str(notation_codes)
+            raw_items = [c for c in norm_str.split(",")] if norm_str else []
+        else:
+            raw_items = list(notation_codes)
+        for code in raw_items:
+            cleaned = _clean_optional_str(code)
+            if not cleaned:
+                continue
+            c = _sanitize_sparql_string(cleaned).upper()
+            if c and c not in cleaned_codes:
+                cleaned_codes.append(c)
+
+    # Pemetaan mekanisme perdagangan (abaikan None / "" / "null")
+    clean_mechanism = _clean_optional_str(mechanism)
+    mech_uri: Optional[str] = None
+    if clean_mechanism:
+        mech_uri = _map_trading_mechanism(clean_mechanism)
+        if mech_uri is None:
+            return {
+                "total_found": 0,
+                "showing": 0,
+                "data": [],
+                "message": (
+                    f"Mekanisme perdagangan '{clean_mechanism}' tidak dikenali. "
+                    "Gunakan 'Full Call Auction' (FCA) atau 'Continuous Auction'."
+                ),
+            }
+
+    # Susun klausa WHERE secara dinamis
+    where_clauses: List[str] = [
+        "?share rdf:type ismo:IDXListedShare ;",
+        "       ismo:tickerSymbol ?ticker .",
+    ]
+
+    if mech_uri:
+        where_clauses.append(f"?share ismo:tradedWithMechanism {mech_uri} .")
+        where_clauses.append(f"BIND({mech_uri} AS ?mech)")
+    else:
+        where_clauses.append("OPTIONAL { ?share ismo:tradedWithMechanism ?mech . }")
+
+    if cleaned_codes:
+        in_list = ", ".join(f'"{c}"' for c in cleaned_codes)
+        where_clauses.append(
+            "?share ismo:hasSpecialNotation ?matchNotation .\n"
+            "        ?matchNotation ismo:notationCode ?matchCode .\n"
+            f"        FILTER(UCASE(STR(?matchCode)) IN ({in_list}))"
+        )
+
+    where_clauses.extend(
+        [
+            "OPTIONAL { ?share ismo:displayCode ?displayCode . }",
+            "OPTIONAL { ?share ismo:issuedBy ?issuer . OPTIONAL { ?issuer ismo:issuerName ?issuerName . } }",
+            "OPTIONAL { ?share ismo:hasSpecialNotation ?allNotation . ?allNotation ismo:notationCode ?allCode . }",
+        ]
+    )
+
+    where_block = "\n        ".join(where_clauses)
+    query = SPARQL_PREFIXES + f"""
+    SELECT ?ticker ?displayCode ?issuerName ?mech
+           (GROUP_CONCAT(DISTINCT STR(?allCode); separator=", ") AS ?notations)
+    WHERE {{
+        {where_block}
+    }}
+    GROUP BY ?ticker ?displayCode ?issuerName ?mech
+    ORDER BY ?ticker
+    """
+
+    results: List[Dict[str, Any]] = []
+    for row in graph.query(query):
+        raw_notations = _local_name(row.notations) or ""
+        sorted_notations = ", ".join(
+            sorted({c.strip() for c in raw_notations.split(",") if c.strip()})
+        )
+        results.append(
+            {
+                "ticker": _local_name(row.ticker),
+                "displayCode": _local_name(row.displayCode),
+                "issuerName": _local_name(row.issuerName),
+                "notations": sorted_notations or None,
+                "mechanism": _local_name(row.mech),
+            }
+        )
+    return _pack_list_result(results, safe_limit)
+
+
+def _map_listing_board(board_name: Optional[str]) -> Optional[str]:
+    """Memetakan nama papan pencatatan ke URI lokal ismo:Papan_*."""
+    if not board_name or not board_name.strip():
+        return None
+    norm = re.sub(r"[\s_-]+", " ", board_name.strip().lower())
+    if "utama" in norm or "main" in norm:
+        return "ismo:Papan_Utama"
+    if "pengembangan" in norm or "development" in norm:
+        return "ismo:Papan_Pengembangan"
+    if "akselerasi" in norm or "acceleration" in norm:
+        return "ismo:Papan_Akselerasi"
+    if "ekonomi baru" in norm or "new economy" in norm:
+        return "ismo:Papan_Ekonomi_Baru"
+    if "pemantauan khusus" in norm or "watchlist" in norm or "fca" in norm:
+        return "ismo:Papan_Pemantauan_Khusus"
+    return None
+
+
+def get_listing_boards_summary(
+    graph: Graph,
+    board_name: Optional[str] = None,
+    sample_limit: Optional[int] = 8,
+) -> Dict[str, Any]:
+    """
+    8. Mengambil ringkasan papan pencatatan BEI (jumlah total saham & contoh saham),
+    atau hingga 15 saham untuk satu papan spesifik jika board_name diisi.
+    """
+    clean_board = _clean_optional_str(board_name)
+
+    # Mode 1: Papan pencatatan spesifik (maks 15 saham)
+    if clean_board:
+        board_uri = _map_listing_board(clean_board)
+        if board_uri is None:
+            return {
+                "found": False,
+                "board_name": clean_board,
+                "message": (
+                    f"Papan pencatatan '{clean_board}' tidak dikenali. "
+                    "Gunakan: Papan Utama, Papan Pengembangan, Papan Akselerasi, "
+                    "Papan Ekonomi Baru, atau Papan Pemantauan Khusus."
+                ),
+            }
+
+        raw_limit = None if sample_limit in (None, 8) else sample_limit
+        single_limit = _clamp_limit(raw_limit, default=15, max_val=15)
+        query = SPARQL_PREFIXES + f"""
+        SELECT DISTINCT ?ticker ?issuerName
+        WHERE {{
+            ?share rdf:type ismo:IDXListedShare ;
+                   ismo:listedOnBoard {board_uri} ;
+                   ismo:tickerSymbol ?ticker .
+            OPTIONAL {{
+                ?share ismo:issuedBy ?issuer .
+                OPTIONAL {{ ?issuer ismo:issuerName ?issuerName . }}
+            }}
+        }}
+        ORDER BY ?ticker
+        """
+        shares: List[Dict[str, Any]] = []
+        seen_tickers: set[str] = set()
+        for row in graph.query(query):
+            ticker = _local_name(row.ticker)
+            if not ticker or ticker in seen_tickers:
+                continue
+            seen_tickers.add(ticker)
+            shares.append(
+                _compact_dict(
+                    {
+                        "tickerSymbol": ticker,
+                        "issuerName": _local_name(row.issuerName),
+                    }
+                )
+            )
+
+        shown = shares[:single_limit]
+        return {
+            "board": board_uri.split(":", 1)[-1],
+            "total_shares": len(shares),
+            "showing": len(shown),
+            "data": shown,
+        }
+
+    # Mode 2: Ringkasan seluruh papan pencatatan (maks sample_limit contoh per papan)
+    safe_sample = _clamp_limit(sample_limit, default=8, max_val=15)
+
+    # Ambil daftar papan unik (deklarasi ListingBoard + nilai unik listedOnBoard)
+    boards_query = SPARQL_PREFIXES + """
+    SELECT DISTINCT ?board
+    WHERE {
+        { ?board rdf:type ismo:ListingBoard . }
+        UNION
+        { ?s ismo:listedOnBoard ?board . }
+    }
+    """
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    seen_per_board: Dict[str, set[str]] = {}
+    for b_row in graph.query(boards_query):
+        b_name = _local_name(b_row.board)
+        if b_name:
+            grouped.setdefault(b_name, [])
+            seen_per_board.setdefault(b_name, set())
+
+    # Ambil saham per papan tanpa cross-product UNION (eksekusi <50ms)
+    shares_query = SPARQL_PREFIXES + """
+    SELECT DISTINCT ?board ?ticker ?issuerName
+    WHERE {
+        ?share rdf:type ismo:IDXListedShare ;
+               ismo:listedOnBoard ?board ;
+               ismo:tickerSymbol ?ticker .
+        OPTIONAL {
+            ?share ismo:issuedBy ?issuer .
+            OPTIONAL { ?issuer ismo:issuerName ?issuerName . }
+        }
+    }
+    ORDER BY ?board ?ticker
+    """
+    for row in graph.query(shares_query):
+        b_name = _local_name(row.board)
+        ticker = _local_name(row.ticker)
+        if not b_name or not ticker:
+            continue
+        grouped.setdefault(b_name, [])
+        seen_per_board.setdefault(b_name, set())
+        if ticker not in seen_per_board[b_name]:
+            seen_per_board[b_name].add(ticker)
+            grouped[b_name].append(
+                _compact_dict(
+                    {
+                        "tickerSymbol": ticker,
+                        "issuerName": _local_name(row.issuerName),
+                    }
+                )
+            )
+
+    boards_summary: List[Dict[str, Any]] = []
+    total_mapped_shares = 0
+    for b_name, items in sorted(grouped.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        total_mapped_shares += len(items)
+        samples = items[:safe_sample]
+        boards_summary.append(
+            {
+                "board": b_name,
+                "total_shares": len(items),
+                "showing": len(samples),
+                "sample_shares": samples,
+            }
+        )
+
+    return {
+        "total_boards": len(boards_summary),
+        "total_mapped_shares": total_mapped_shares,
+        "boards": boards_summary,
+    }
+
+
+def get_sharia_screening_criteria(graph: Graph) -> Dict[str, Any]:
+    """
+    9. Mengambil kriteria seleksi saham syariah OJK (POJK No. 8 Tahun 2025),
+    ambang batas rasio keuangan (dari ShariaScreeningRule & OWL Restriction
+    xsd:maxInclusive pada ScreenedShariaShare), info DES terkait, serta
+    daftar kegiatan usaha terlarang (ProhibitedBusinessActivity & subkelasnya).
+    """
+    # 1. Ambil aturan screening (POJK_No_8_Tahun_2025 / ShariaScreeningRule)
+    rule_query = SPARQL_PREFIXES + """
+    SELECT DISTINCT ?rule ?regRef ?comment ?maxDebt ?maxNonHalal
+    WHERE {
+        ?rule rdf:type ismo:ShariaScreeningRule .
+        OPTIONAL { ?rule ismo:regulationRef ?regRef . }
+        OPTIONAL { ?rule rdfs:comment ?comment . }
+        OPTIONAL { ?rule ismo:maxDebtRatioThreshold ?maxDebt . }
+        OPTIONAL { ?rule ismo:maxNonHalalRatioThreshold ?maxNonHalal . }
+    }
+    ORDER BY ?rule
+    """
+    rules: List[Dict[str, Any]] = []
+    for row in graph.query(rule_query):
+        max_debt = _to_number_or_str(row.maxDebt)
+        max_non_halal = _to_number_or_str(row.maxNonHalal)
+        rules.append(
+            _compact_dict(
+                {
+                    "ruleId": _local_name(row.rule),
+                    "regulationRef": _local_name(row.regRef),
+                    "comment": _local_name(row.comment),
+                    "maxDebtRatioThreshold": max_debt,
+                    "maxDebtRatioPercent": (
+                        f"{round(float(max_debt) * 100, 2):g}%"
+                        if isinstance(max_debt, (int, float))
+                        else None
+                    ),
+                    "maxNonHalalRatioThreshold": max_non_halal,
+                    "maxNonHalalRatioPercent": (
+                        f"{round(float(max_non_halal) * 100, 2):g}%"
+                        if isinstance(max_non_halal, (int, float))
+                        else None
+                    ),
+                }
+            )
+        )
+
+    # 2. Ambil daftar DES OJK yang merujuk aturan screening
+    des_query = SPARQL_PREFIXES + """
+    SELECT DISTINCT ?des ?regRef ?comment ?publisher
+    WHERE {
+        ?des ismo:screenedUnderRule ?rule .
+        OPTIONAL { ?des ismo:regulationRef ?regRef . }
+        OPTIONAL { ?des rdfs:comment ?comment . }
+        OPTIONAL { ?des ismo:publishedBy ?publisher . }
+    }
+    ORDER BY ?des
+    """
+    des_lists: List[Dict[str, Any]] = [
+        _compact_dict(
+            {
+                "desId": _local_name(row.des),
+                "regulationRef": _local_name(row.regRef),
+                "publishedBy": _local_name(row.publisher),
+                "comment": _local_name(row.comment),
+            }
+        )
+        for row in graph.query(des_query)
+    ]
+
+    # 3. Ambil batasan OWL Restriction (xsd:maxInclusive) dari ScreenedShariaShare
+    restriction_query = SPARQL_PREFIXES + """
+    SELECT DISTINCT ?prop ?maxVal
+    WHERE {
+        ismo:ScreenedShariaShare (owl:equivalentClass|owl:intersectionOf|owl:someValuesFrom|rdf:rest|rdf:first)* ?node .
+        ?node rdf:type owl:Restriction ;
+              owl:onProperty ?prop ;
+              owl:someValuesFrom ?dr .
+        ?dr owl:withRestrictions ?rlist .
+        ?rlist rdf:rest*/rdf:first ?facet .
+        ?facet xsd:maxInclusive ?maxVal .
+    }
+    ORDER BY ?prop
+    """
+    owl_thresholds: List[Dict[str, Any]] = []
+    for row in graph.query(restriction_query):
+        val = _to_number_or_str(row.maxVal)
+        owl_thresholds.append(
+            _compact_dict(
+                {
+                    "property": _local_name(row.prop),
+                    "maxInclusive": val,
+                    "maxPercent": (
+                        f"{round(float(val) * 100, 2):g}%"
+                        if isinstance(val, (int, float))
+                        else None
+                    ),
+                }
+            )
+        )
+
+    # 4. Ambil seluruh kegiatan usaha terlarang (ProhibitedBusinessActivity & subkelas spesifiknya)
+    prohibited_query = SPARQL_PREFIXES + """
+    SELECT DISTINCT ?subClass ?activity ?label ?comment
+    WHERE {
+        ?subClass rdfs:subClassOf ismo:ProhibitedBusinessActivity .
+        FILTER(?subClass != ismo:ProhibitedBusinessActivity)
+        OPTIONAL {
+            ?activity rdf:type ?subClass .
+            OPTIONAL { ?activity rdfs:label ?label . }
+            OPTIONAL { ?activity rdfs:comment ?comment . }
+        }
+    }
+    ORDER BY ?subClass ?activity
+    """
+    prohibited_activities: List[Dict[str, Any]] = [
+        _compact_dict(
+            {
+                "categoryClass": _local_name(row.subClass),
+                "activity": _local_name(row.activity),
+                "label": _local_name(row.label),
+                "description": _local_name(row.comment),
+            }
+        )
+        for row in graph.query(prohibited_query)
+    ]
+
+    return _compact_dict(
+        {
+            "screeningRules": rules,
+            "owlRatioRestrictions": owl_thresholds,
+            "desReferences": des_lists,
+            "prohibitedBusinessActivities": prohibited_activities,
+        }
+    )
+
+
+def get_sharia_index_constituents(
+    graph: Graph,
+    index_code: Optional[str] = None,
+    limit: Optional[int] = DEFAULT_LIST_LIMIT,
+) -> Dict[str, Any]:
+    """
+    10. Mengambil konstituen saham syariah DES OJK (ismo:listedInDES) pada indeks
+    syariah BEI (selaras dengan query SPARQL validasi Protégé).
+    - Jika index_code kosong/null: langsung mengembalikan ringkasan semua indeks syariah
+      (ISSI & JII) dalam 1 panggilan tool.
+    - Jika index_code diisi (mis. 'ISSI', 'JII', 'LQ45', 'IHSG'): mengembalikan daftar
+      saham DES OJK pada indeks tersebut dengan label status_des yang eksplisit.
+    """
+    safe_limit = _clamp_limit(limit, default=DEFAULT_LIST_LIMIT)
+    clean_code = _clean_optional_str(index_code)
+
+    # Mode 1: Tanpa filter index_code -> ringkasan per indeks syariah sekaligus (1 tool call)
+    if not clean_code:
+        summary_query = SPARQL_PREFIXES + """
+        SELECT DISTINCT ?ticker ?daftarDES ?namaIndeks
+        WHERE {
+            ?saham ismo:tickerSymbol ?ticker ;
+                   ismo:listedInDES ?daftarDES ;
+                   ismo:includedInIndex ?indeks .
+            ?indeks rdf:type ismo:ShariaIndex ;
+                    rdfs:label ?namaIndeks .
+        }
+        ORDER BY ?namaIndeks ?ticker
+        """
+
+        total_rows = 0
+        by_index: Dict[str, Dict[str, Any]] = {}
+
+        for row in graph.query(summary_query):
+            ticker = _local_name(row.ticker)
+            des_name = _local_name(row.daftarDES)
+            idx_name = _local_name(row.namaIndeks)
+            if not ticker or not idx_name:
+                continue
+
+            total_rows += 1
+            bucket = by_index.setdefault(
+                idx_name,
+                {"des_set": set(), "tickers": []},
+            )
+            if des_name:
+                bucket["des_set"].add(des_name)
+            if ticker not in bucket["tickers"]:
+                bucket["tickers"].append(ticker)
+
+        summary_list: List[Dict[str, Any]] = []
+        for idx_name in sorted(by_index.keys()):
+            bucket = by_index[idx_name]
+            tickers = bucket["tickers"]
+            des_joined = ", ".join(sorted(bucket["des_set"])) or "DES_Periodik_2025_II"
+            entry: Dict[str, Any] = {
+                "index": idx_name,
+                "des_list": des_joined,
+                "status_des": f"Terdaftar DES OJK ({des_joined})",
+                "total_shares": len(tickers),
+            }
+            if len(tickers) <= safe_limit:
+                entry["tickers"] = tickers
+            else:
+                entry["sample_tickers"] = tickers[:safe_limit]
+            summary_list.append(entry)
+
+        return {
+            "note": (
+                "Seluruh saham di bawah ini PASTI terdaftar dalam Daftar Efek Syariah "
+                "(DES) OJK sekaligus konstituen indeks syariah BEI."
+            ),
+            "total_rows": total_rows,
+            "summary_by_index": summary_list,
+        }
+
+    # Mode 2: Filter satu indeks spesifik (mis. ISSI, JII, JII70, LQ45, IHSG)
+    norm_code = re.sub(r"^indeks[\s_-]+", "", clean_code, flags=re.IGNORECASE)
+    norm_code = _sanitize_sparql_string(norm_code).upper()
+    index_type = (
+        "ismo:EquityIndex"
+        if norm_code in {"LQ45", "IHSG"}
+        else "ismo:ShariaIndex"
+    )
+
+    detail_query = SPARQL_PREFIXES + f"""
+    SELECT DISTINCT ?ticker ?issuerName ?daftarDES ?namaIndeks
+    WHERE {{
+        ?saham ismo:tickerSymbol ?ticker ;
+               ismo:listedInDES ?daftarDES ;
+               ismo:includedInIndex ?indeks .
+        ?indeks rdf:type {index_type} ;
+                rdfs:label ?namaIndeks .
+        FILTER(UCASE(STR(?namaIndeks)) = "{norm_code}")
+        OPTIONAL {{
+            ?saham ismo:issuedBy ?issuer .
+            OPTIONAL {{ ?issuer ismo:issuerName ?issuerName . }}
+        }}
+    }}
+    ORDER BY ?ticker
+    """
+
+    records: List[Dict[str, Any]] = []
+    seen_tickers: set[str] = set()
+    for row in graph.query(detail_query):
+        ticker = _local_name(row.ticker)
+        if not ticker or ticker in seen_tickers:
+            continue
+        seen_tickers.add(ticker)
+        des_name = _local_name(row.daftarDES) or "DES_Periodik_2025_II"
+        idx_label = _local_name(row.namaIndeks) or norm_code
+        records.append(
+            {
+                "ticker": ticker,
+                "issuerName": _local_name(row.issuerName),
+                "index": idx_label,
+                "listedInDES": des_name,
+                "status_des": f"Terdaftar DES OJK ({des_name})",
+            }
+        )
+
+    packed = _pack_list_result(records, safe_limit)
+    return {
+        "note": (
+            f"Seluruh saham di bawah ini PASTI terdaftar dalam Daftar Efek Syariah "
+            f"(DES) OJK sekaligus konstituen indeks {norm_code}."
+        ),
+        "index": norm_code,
+        **packed,
+    }
 
 
 def _strip_sparql_comments_and_strings(query: str) -> str:
@@ -485,10 +1087,11 @@ def _strip_sparql_comments_and_strings(query: str) -> str:
     return text
 
 
-def run_custom_sparql(graph: Graph, sparql_query: str) -> List[Dict[str, Any]]:
+def run_custom_sparql(graph: Graph, sparql_query: str) -> Dict[str, Any]:
     """
     7. Fallback untuk pertanyaan data spesifik di luar 6 tool utama.
-    Hanya mengizinkan query SELECT (menolak INSERT, DELETE, DROP, dll.).
+    Hanya mengizinkan query SELECT (menolak INSERT, DELETE, DROP, dll.)
+    dan mengembalikan format ringkas {total_found, showing, data}.
     """
     raw_query = (sparql_query or "").strip()
     if not raw_query:
@@ -522,16 +1125,21 @@ def run_custom_sparql(graph: Graph, sparql_query: str) -> List[Dict[str, Any]]:
     qres = graph.query(full_query)
     var_names = [str(v) for v in (qres.vars or [])]
 
+    total_found = 0
     rows_out: List[Dict[str, Any]] = []
-    for idx, row in enumerate(qres):
-        if idx >= MAX_CUSTOM_SPARQL_ROWS:
-            break
-        record: Dict[str, Any] = {}
-        for col_idx, var_name in enumerate(var_names):
-            record[var_name] = _to_number_or_str(row[col_idx])
-        rows_out.append(record)
+    for row in qres:
+        total_found += 1
+        if len(rows_out) < MAX_CUSTOM_SPARQL_ROWS:
+            record: Dict[str, Any] = {}
+            for col_idx, var_name in enumerate(var_names):
+                record[var_name] = _to_number_or_str(row[col_idx])
+            rows_out.append(_compact_dict(record))
 
-    return rows_out
+    return {
+        "total_found": total_found,
+        "showing": len(rows_out),
+        "data": rows_out,
+    }
 
 
 # ==============================================================================
@@ -545,6 +1153,10 @@ TOOL_DISPATCHER: Dict[str, Callable[..., Any]] = {
     "get_dividend_schedule": get_dividend_schedule,
     "get_notation_meaning": get_notation_meaning,
     "get_preopening_eligible_shares": get_preopening_eligible_shares,
+    "get_shares_by_notation_and_mechanism": get_shares_by_notation_and_mechanism,
+    "get_listing_boards_summary": get_listing_boards_summary,
+    "get_sharia_screening_criteria": get_sharia_screening_criteria,
+    "get_sharia_index_constituents": get_sharia_index_constituents,
     "run_custom_sparql": run_custom_sparql,
 }
 
@@ -562,19 +1174,13 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "get_stock_detail",
-            "description": (
-                "Mengambil profil lengkap sebuah saham di BEI berdasarkan kode ticker "
-                "(misal BBCA, BBRI, BRIS, TLKM, SMGR, LAPD): kode tampil, nama emiten, "
-                "sektor IDX-IC, papan pencatatan, mekanisme perdagangan (Continuous/Full Call Auction), "
-                "status syariah DES OJK (ShariaCompliantShare/NonShariaShare), harga referensi, "
-                "harga minimum, batas ARA/ARB, serta daftar notasi khusus."
-            ),
+            "description": "Ambil profil lengkap satu saham BEI (papan, mekanisme, status syariah, harga referensi, ARA/ARB, notasi).",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "ticker": {
                         "type": "string",
-                        "description": "Kode ticker saham 4 huruf di BEI (contoh: 'BBCA', 'BRIS', 'SMGR').",
+                        "description": "Kode ticker 4 huruf (mis. BBCA, BRIS).",
                     }
                 },
                 "required": ["ticker"],
@@ -585,17 +1191,14 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "get_flagged_sharia_shares",
-            "description": (
-                "Mengambil daftar saham syariah (DES OJK) yang memiliki notasi khusus BEI "
-                "(kelas ismo:FlaggedShariaShare), lengkap dengan ticker, displayCode, dan kode notasinya."
-            ),
+            "description": "Ambil daftar saham syariah DES OJK yang memiliki notasi khusus BEI.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "limit": {
-                        "type": "integer",
-                        "description": "Jumlah maksimum saham yang dikembalikan (default 50).",
-                        "default": 50,
+                        "type": ["integer", "null"],
+                        "description": "Maksimum hasil (default 15, maks 20).",
+                        "default": 15,
                     }
                 },
                 "required": [],
@@ -606,26 +1209,19 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "get_watchlist_shares",
-            "description": (
-                "Mengambil daftar saham yang masuk Papan Pemantauan Khusus / Watchlist (FCA) "
-                "(kelas ismo:WatchlistListedShare), atau khusus yang berisiko tinggi "
-                "(ismo:HighRiskWatchlistShare) jika high_risk_only=true."
-            ),
+            "description": "Ambil daftar saham Papan Pemantauan Khusus / Watchlist (atau high-risk saja).",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "high_risk_only": {
-                        "type": "boolean",
-                        "description": (
-                            "Set true untuk hanya mengambil saham watchlist berisiko tinggi "
-                            "(HighRiskWatchlistShare); false untuk semua WatchlistListedShare."
-                        ),
+                        "type": ["boolean", "null"],
+                        "description": "True untuk hanya HighRiskWatchlistShare.",
                         "default": False,
                     },
                     "limit": {
-                        "type": "integer",
-                        "description": "Jumlah maksimum saham yang dikembalikan (default 50).",
-                        "default": 50,
+                        "type": ["integer", "null"],
+                        "description": "Maksimum hasil (default 15, maks 20).",
+                        "default": 15,
                     },
                 },
                 "required": [],
@@ -636,17 +1232,13 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "get_dividend_schedule",
-            "description": (
-                "Mengambil jadwal dan nominal aksi korporasi dividen tunai "
-                "(cumDate, exDate, recordingDate, paymentDate, dividendPerShareIDR, "
-                "totalCashDividendIDR) untuk kode ticker saham tertentu."
-            ),
+            "description": "Ambil jadwal dan nominal dividen tunai untuk satu ticker saham.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "ticker": {
                         "type": "string",
-                        "description": "Kode ticker saham BEI (contoh: 'BBCA', 'BBRI', 'BMRI', 'BRIS', 'TLKM').",
+                        "description": "Kode ticker saham (mis. BBCA, BBRI).",
                     }
                 },
                 "required": ["ticker"],
@@ -657,16 +1249,13 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "get_notation_meaning",
-            "description": (
-                "Mengambil arti resmi dan kategori dari kode Notasi Khusus BEI "
-                "(misal 'X', 'E', 'L', 'Y', 'M', 'F', 'B', 'D', 'A', 'S', 'C', 'Q', 'G', 'V', 'N', 'K', 'I', 'P')."
-            ),
+            "description": "Ambil arti resmi dan kategori dari satu kode Notasi Khusus BEI.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "notation_code": {
                         "type": "string",
-                        "description": "Satu huruf kode notasi khusus BEI (contoh: 'X', 'E', 'F', 'L').",
+                        "description": "Kode huruf notasi BEI (mis. X, E, F, L).",
                     }
                 },
                 "required": ["notation_code"],
@@ -677,17 +1266,14 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
         "type": "function",
         "function": {
             "name": "get_preopening_eligible_shares",
-            "description": (
-                "Mengambil daftar saham yang berhak mengikuti sesi Pre-Opening BEI "
-                "(kelas ismo:PreOpeningEligibleShare)."
-            ),
+            "description": "Ambil daftar saham yang memenuhi syarat sesi Pre-Opening BEI.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "limit": {
-                        "type": "integer",
-                        "description": "Jumlah maksimum saham yang dikembalikan (default 50).",
-                        "default": 50,
+                        "type": ["integer", "null"],
+                        "description": "Maksimum hasil (default 15, maks 20).",
+                        "default": 15,
                     }
                 },
                 "required": [],
@@ -697,26 +1283,97 @@ TOOLS_SCHEMA: List[Dict[str, Any]] = [
     {
         "type": "function",
         "function": {
+            "name": "get_shares_by_notation_and_mechanism",
+            "description": "Ambil daftar saham berdasarkan notasi khusus (OR) dan/atau mekanisme perdagangan (FCA/Continuous).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "notation_codes": {
+                        "type": ["array", "null"],
+                        "items": {"type": "string"},
+                        "description": "Daftar kode notasi logika OR (opsional, mis. ['X','E','L']).",
+                    },
+                    "mechanism": {
+                        "type": ["string", "null"],
+                        "description": 'Filter mekanisme: Full Call Auction/FCA atau Continuous Auction (kosongkan atau isi "" jika ingin menampilkan semua).',
+                    },
+                    "limit": {
+                        "type": ["integer", "null"],
+                        "description": "Maksimum hasil (default 15, maks 20).",
+                        "default": 15,
+                    },
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_listing_boards_summary",
+            "description": "Ambil ringkasan jumlah dan contoh saham per Papan Pencatatan BEI, atau daftar saham satu papan spesifik.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "board_name": {
+                        "type": ["string", "null"],
+                        "description": 'Nama papan opsional seperti Papan Utama/Akselerasi/Pengembangan (kosongkan atau isi "" jika ingin menampilkan semua).',
+                    },
+                    "sample_limit": {
+                        "type": ["integer", "null"],
+                        "description": "Jumlah contoh saham per papan (default 8; maks 15 untuk papan spesifik).",
+                        "default": 8,
+                    },
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_sharia_screening_criteria",
+            "description": "Ambil kriteria seleksi saham syariah OJK (POJK No. 8 Tahun 2025), ambang batas rasio keuangan, dan kegiatan usaha terlarang.",
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_sharia_index_constituents",
+            "description": "Ambil ringkasan sekaligus (ISSI & JII) atau daftar saham DES OJK (ismo:listedInDES) pada indeks syariah/BEI.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "index_code": {
+                        "type": ["string", "null"],
+                        "description": 'Kode indeks opsional seperti ISSI, JII, LQ45, atau IHSG (kosongkan atau isi "" jika ingin menampilkan semua ringkasan indeks syariah sekaligus).',
+                    },
+                    "limit": {
+                        "type": ["integer", "null"],
+                        "description": "Maksimum contoh ticker yang ditampilkan (default 15, maks 20).",
+                        "default": 15,
+                    },
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "run_custom_sparql",
-            "description": (
-                "Menjalankan query SPARQL SELECT read-only kustom terhadap ontologi ISMO "
-                "sebagai fallback untuk pertanyaan data spesifik yang tidak tercakup oleh 6 tool lainnya "
-                "(misal menghitung total saham syariah, mencari saham per sektor/indeks/papan tertentu, "
-                "atau daftar semua emiten syariah Kategori I). "
-                "Gunakan prefix ismo: <http://www.semanticweb.org/ismo/ontologies/2026/ismo#>."
-            ),
+            "description": "Fallback query SPARQL SELECT read-only ke graf ISMO (prefix ismo: otomatis tersedia).",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "sparql_query": {
                         "type": "string",
-                        "description": (
-                            "Query SPARQL SELECT yang valid (hanya SELECT, dilarang INSERT/DELETE/DROP). "
-                            "Kelas utama: IDXListedShare, ShariaCompliantShare, NonShariaShare, "
-                            "ShariaIssuerShare, ScreenedShariaShare, FlaggedShariaShare, "
-                            "WatchlistListedShare, HighRiskWatchlistShare, PreOpeningEligibleShare, "
-                            "DividendAction, SpecialNotation, ListedIssuer, IDXICSector, ListingBoard, EquityIndex."
-                        ),
+                        "description": "Query SPARQL SELECT valid terhadap kelas/properti ismo:*.",
                     }
                 },
                 "required": ["sparql_query"],
